@@ -1,0 +1,484 @@
+{
+  "trials": [
+    {
+      "accepted_steps": 12,
+      "arm": "independent_bo4",
+      "blocked_retries": 0,
+      "depth": 64000,
+      "scored": true,
+      "solved": false,
+      "task": 1,
+      "worker": 0
+    },
+    {
+      "accepted_steps": 12,
+      "arm": "independent_bo4",
+      "blocked_retries": 0,
+      "depth": 64000,
+      "scored": true,
+      "solved": false,
+      "task": 1,
+      "worker": 1
+    },
+    {
+      "accepted_steps": 12,
+      "arm": "independent_bo4",
+      "blocked_retries": 0,
+      "depth": 64000,
+      "scored": true,
+      "solved": false,
+      "task": 1,
+      "worker": 2
+    },
+    {
+      "accepted_steps": 12,
+      "arm": "independent_bo4",
+      "blocked_retries": 0,
+      "depth": 64000,
+      "scored": true,
+      "solved": false,
+      "task": 1,
+      "worker": 3
+    },
+    {
+      "accepted_steps": 12,
+      "arm": "guard_coupled_bo4",
+      "blocked_retries": 0,
+      "depth": 64000,
+      "scored": true,
+      "solved": false,
+      "task": 1,
+      "worker": 0
+    },
+    {
+      "accepted_steps": 12,
+      "arm": "guard_coupled_bo4",
+      "blocked_retries": 0,
+      "depth": 64000,
+      "scored": true,
+      "solved": false,
+      "task": 1,
+      "worker": 1
+    },
+    {
+      "accepted_steps": 12,
+      "arm": "guard_coupled_bo4",
+      "blocked_retries": 0,
+      "depth": 64000,
+      "scored": true,
+      "solved": false,
+      "task": 1,
+      "worker": 2
+    },
+    {
+      "accepted_steps": 12,
+      "arm": "guard_coupled_bo4",
+      "blocked_retries": 0,
+      "depth": 64000,
+      "scored": true,
+      "solved": false,
+      "task": 1,
+      "worker": 3
+    },
+    {
+      "accepted_steps": 11,
+      "arm": "independent_bo4",
+      "blocked_retries": 0,
+      "depth": 64000,
+      "scored": true,
+      "solved": false,
+      "task": 2,
+      "worker": 0
+    },
+    {
+      "accepted_steps": 12,
+      "arm": "independent_bo4",
+      "blocked_retries": 0,
+      "depth": 64000,
+      "scored": true,
+      "solved": false,
+      "task": 2,
+      "worker": 1
+    },
+    {
+      "accepted_steps": 11,
+      "arm": "independent_bo4",
+      "blocked_retries": 0,
+      "depth": 64000,
+      "scored": true,
+      "solved": false,
+      "task": 2,
+      "worker": 2
+    },
+    {
+      "accepted_steps": 11,
+      "arm": "independent_bo4",
+      "blocked_retries": 0,
+      "depth": 64000,
+      "scored": true,
+      "solved": false,
+      "task": 2,
+      "worker": 3
+    },
+    {
+      "accepted_steps": 11,
+      "arm": "guard_coupled_bo4",
+      "blocked_retries": 0,
+      "depth": 64000,
+      "scored": true,
+      "solved": false,
+      "task": 2,
+      "worker": 0
+    },
+    {
+      "accepted_steps": 10,
+      "arm": "guard_coupled_bo4",
+      "blocked_retries": 0,
+      "depth": 64000,
+      "scored": true,
+      "solved": false,
+      "task": 2,
+      "worker": 1
+    },
+    {
+      "accepted_steps": 12,
+      "arm": "guard_coupled_bo4",
+      "blocked_retries": 0,
+      "depth": 64000,
+      "scored": true,
+      "solved": false,
+      "task": 2,
+      "worker": 2
+    },
+    {
+      "accepted_steps": 12,
+      "arm": "guard_coupled_bo4",
+      "blocked_retries": 0,
+      "depth": 64000,
+      "scored": true,
+      "solved": false,
+      "task": 2,
+      "worker": 3
+    },
+    {
+      "accepted_steps": 11,
+      "arm": "independent_bo4",
+      "blocked_retries": 0,
+      "depth": 64000,
+      "scored": true,
+      "solved": false,
+      "task": 3,
+      "worker": 0
+    },
+    {
+      "accepted_steps": 9,
+      "arm": "independent_bo4",
+      "blocked_retries": 0,
+      "depth": 64000,
+      "scored": true,
+      "solved": false,
+      "task": 3,
+      "worker": 1
+    },
+    {
+      "accepted_steps": 10,
+      "arm": "independent_bo4",
+      "blocked_retries": 0,
+      "depth": 64000,
+      "scored": true,
+      "solved": false,
+      "task": 3,
+      "worker": 2
+    },
+    {
+      "accepted_steps": 8,
+      "arm": "independent_bo4",
+      "blocked_retries": 0,
+      "depth": 64000,
+      "scored": true,
+      "solved": false,
+      "task": 3,
+      "worker": 3
+    },
+    {
+      "accepted_steps": 9,
+      "arm": "guard_coupled_bo4",
+      "blocked_retries": 0,
+      "depth": 64000,
+      "scored": true,
+      "solved": false,
+      "task": 3,
+      "worker": 0
+    },
+    {
+      "accepted_steps": 8,
+      "arm": "guard_coupled_bo4",
+      "blocked_retries": 0,
+      "depth": 64000,
+      "scored": true,
+      "solved": false,
+      "task": 3,
+      "worker": 1
+    },
+    {
+      "accepted_steps": 12,
+      "arm": "guard_coupled_bo4",
+      "blocked_retries": 0,
+      "depth": 64000,
+      "scored": true,
+      "solved": false,
+      "task": 3,
+      "worker": 2
+    },
+    {
+      "accepted_steps": 9,
+      "arm": "guard_coupled_bo4",
+      "blocked_retries": 0,
+      "depth": 64000,
+      "scored": true,
+      "solved": false,
+      "task": 3,
+      "worker": 3
+    },
+    {
+      "accepted_steps": 12,
+      "arm": "independent_bo4",
+      "blocked_retries": 0,
+      "depth": 64000,
+      "scored": true,
+      "solved": false,
+      "task": 4,
+      "worker": 0
+    },
+    {
+      "accepted_steps": 12,
+      "arm": "independent_bo4",
+      "blocked_retries": 0,
+      "depth": 64000,
+      "scored": true,
+      "solved": false,
+      "task": 4,
+      "worker": 1
+    },
+    {
+      "accepted_steps": 12,
+      "arm": "independent_bo4",
+      "blocked_retries": 0,
+      "depth": 64000,
+      "scored": true,
+      "solved": false,
+      "task": 4,
+      "worker": 2
+    },
+    {
+      "accepted_steps": 12,
+      "arm": "independent_bo4",
+      "blocked_retries": 0,
+      "depth": 64000,
+      "scored": true,
+      "solved": false,
+      "task": 4,
+      "worker": 3
+    },
+    {
+      "accepted_steps": 12,
+      "arm": "guard_coupled_bo4",
+      "blocked_retries": 0,
+      "depth": 64000,
+      "scored": true,
+      "solved": false,
+      "task": 4,
+      "worker": 0
+    },
+    {
+      "accepted_steps": 12,
+      "arm": "guard_coupled_bo4",
+      "blocked_retries": 0,
+      "depth": 64000,
+      "scored": true,
+      "solved": false,
+      "task": 4,
+      "worker": 1
+    },
+    {
+      "accepted_steps": 12,
+      "arm": "guard_coupled_bo4",
+      "blocked_retries": 0,
+      "depth": 64000,
+      "scored": true,
+      "solved": false,
+      "task": 4,
+      "worker": 2
+    },
+    {
+      "accepted_steps": 12,
+      "arm": "guard_coupled_bo4",
+      "blocked_retries": 0,
+      "depth": 64000,
+      "scored": true,
+      "solved": false,
+      "task": 4,
+      "worker": 3
+    },
+    {
+      "accepted_steps": 4,
+      "arm": "independent_bo4",
+      "blocked_retries": 0,
+      "depth": 64000,
+      "scored": true,
+      "solved": false,
+      "task": 5,
+      "worker": 0
+    },
+    {
+      "accepted_steps": 5,
+      "arm": "independent_bo4",
+      "blocked_retries": 0,
+      "depth": 64000,
+      "scored": true,
+      "solved": false,
+      "task": 5,
+      "worker": 1
+    },
+    {
+      "accepted_steps": 6,
+      "arm": "independent_bo4",
+      "blocked_retries": 0,
+      "depth": 64000,
+      "scored": true,
+      "solved": false,
+      "task": 5,
+      "worker": 2
+    },
+    {
+      "accepted_steps": 5,
+      "arm": "independent_bo4",
+      "blocked_retries": 0,
+      "depth": 64000,
+      "scored": true,
+      "solved": false,
+      "task": 5,
+      "worker": 3
+    },
+    {
+      "accepted_steps": 6,
+      "arm": "guard_coupled_bo4",
+      "blocked_retries": 0,
+      "depth": 64000,
+      "scored": true,
+      "solved": false,
+      "task": 5,
+      "worker": 0
+    },
+    {
+      "accepted_steps": 4,
+      "arm": "guard_coupled_bo4",
+      "blocked_retries": 0,
+      "depth": 64000,
+      "scored": true,
+      "solved": false,
+      "task": 5,
+      "worker": 1
+    },
+    {
+      "accepted_steps": 5,
+      "arm": "guard_coupled_bo4",
+      "blocked_retries": 0,
+      "depth": 64000,
+      "scored": true,
+      "solved": false,
+      "task": 5,
+      "worker": 2
+    },
+    {
+      "accepted_steps": 6,
+      "arm": "guard_coupled_bo4",
+      "blocked_retries": 0,
+      "depth": 64000,
+      "scored": true,
+      "solved": false,
+      "task": 5,
+      "worker": 3
+    },
+    {
+      "accepted_steps": 10,
+      "arm": "independent_bo4",
+      "blocked_retries": 0,
+      "depth": 64000,
+      "scored": true,
+      "solved": false,
+      "task": 6,
+      "worker": 0
+    },
+    {
+      "accepted_steps": 8,
+      "arm": "independent_bo4",
+      "blocked_retries": 0,
+      "depth": 64000,
+      "scored": true,
+      "solved": false,
+      "task": 6,
+      "worker": 1
+    },
+    {
+      "accepted_steps": 9,
+      "arm": "independent_bo4",
+      "blocked_retries": 0,
+      "depth": 64000,
+      "scored": true,
+      "solved": false,
+      "task": 6,
+      "worker": 2
+    },
+    {
+      "accepted_steps": 9,
+      "arm": "independent_bo4",
+      "blocked_retries": 0,
+      "depth": 64000,
+      "scored": true,
+      "solved": false,
+      "task": 6,
+      "worker": 3
+    },
+    {
+      "accepted_steps": 11,
+      "arm": "guard_coupled_bo4",
+      "blocked_retries": 0,
+      "depth": 64000,
+      "scored": true,
+      "solved": false,
+      "task": 6,
+      "worker": 0
+    },
+    {
+      "accepted_steps": 9,
+      "arm": "guard_coupled_bo4",
+      "blocked_retries": 0,
+      "depth": 64000,
+      "scored": true,
+      "solved": false,
+      "task": 6,
+      "worker": 1
+    },
+    {
+      "accepted_steps": 8,
+      "arm": "guard_coupled_bo4",
+      "blocked_retries": 0,
+      "depth": 64000,
+      "scored": true,
+      "solved": false,
+      "task": 6,
+      "worker": 2
+    },
+    {
+      "accepted_steps": 7,
+      "arm": "guard_coupled_bo4",
+      "blocked_retries": 0,
+      "depth": 64000,
+      "scored": true,
+      "solved": false,
+      "task": 6,
+      "worker": 3
+    }
+  ]
+}

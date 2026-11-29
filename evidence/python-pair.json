@@ -1,0 +1,27 @@
+{
+  "cohort_size": 34,
+  "tables": {
+    "2": {
+      "both": 9,
+      "gained": 0,
+      "lost": 0,
+      "neither": 25
+    },
+    "4": {
+      "both": 10,
+      "gained": 0,
+      "lost": 0,
+      "neither": 24
+    }
+  },
+  "usage": {
+    "control": {
+      "hooks": 0,
+      "tests": 112
+    },
+    "guard": {
+      "hooks": 1,
+      "tests": 112
+    }
+  }
+}

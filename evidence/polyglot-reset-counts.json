@@ -1,0 +1,29 @@
+{
+  "logical_input_tokens": {
+    "continuation": 2095943,
+    "reanchor": 654767
+  },
+  "tables": {
+    "10": {
+      "both_solved": 3,
+      "control_only": 2,
+      "neither": 20,
+      "p": 1,
+      "reanchor_only": 2
+    },
+    "4": {
+      "both_solved": 2,
+      "control_only": 1,
+      "neither": 24,
+      "p": 1,
+      "reanchor_only": 0
+    },
+    "7": {
+      "both_solved": 2,
+      "control_only": 2,
+      "neither": 21,
+      "p": 1,
+      "reanchor_only": 2
+    }
+  }
+}

@@ -1,0 +1,818 @@
+{
+  "1": {
+    "continuation_guard": {
+      "proposals": [
+        {
+          "blocked": false,
+          "missed": false
+        }
+      ],
+      "solved": true
+    },
+    "continuation_soft": {
+      "proposals": [
+        {
+          "blocked": false,
+          "missed": false
+        }
+      ],
+      "solved": true
+    },
+    "reanchor_guard": {
+      "proposals": [
+        {
+          "blocked": true,
+          "missed": true
+        },
+        {
+          "blocked": false,
+          "missed": false
+        },
+        {
+          "blocked": false,
+          "missed": false
+        }
+      ],
+      "solved": true
+    },
+    "reanchor_soft": {
+      "proposals": [
+        {
+          "blocked": false,
+          "missed": true
+        },
+        {
+          "blocked": false,
+          "missed": true
+        },
+        {
+          "blocked": false,
+          "missed": false
+        }
+      ],
+      "solved": true
+    }
+  },
+  "2": {
+    "continuation_guard": {
+      "proposals": [
+        {
+          "blocked": false,
+          "missed": false
+        },
+        {
+          "blocked": true,
+          "missed": true
+        },
+        {
+          "blocked": true,
+          "missed": true
+        },
+        {
+          "blocked": true,
+          "missed": true
+        },
+        {
+          "blocked": false,
+          "missed": false
+        },
+        {
+          "blocked": true,
+          "missed": true
+        },
+        {
+          "blocked": true,
+          "missed": true
+        },
+        {
+          "blocked": true,
+          "missed": true
+        },
+        {
+          "blocked": true,
+          "missed": true
+        },
+        {
+          "blocked": true,
+          "missed": true
+        },
+        {
+          "blocked": true,
+          "missed": true
+        },
+        {
+          "blocked": true,
+          "missed": true
+        },
+        {
+          "blocked": false,
+          "missed": false
+        }
+      ],
+      "solved": false
+    },
+    "continuation_soft": {
+      "proposals": [
+        {
+          "blocked": false,
+          "missed": false
+        },
+        {
+          "blocked": false,
+          "missed": true
+        },
+        {
+          "blocked": false,
+          "missed": true
+        },
+        {
+          "blocked": false,
+          "missed": true
+        }
+      ],
+      "solved": false
+    },
+    "reanchor_guard": {
+      "proposals": [
+        {
+          "blocked": false,
+          "missed": false
+        },
+        {
+          "blocked": true,
+          "missed": true
+        },
+        {
+          "blocked": true,
+          "missed": true
+        },
+        {
+          "blocked": true,
+          "missed": true
+        },
+        {
+          "blocked": false,
+          "missed": false
+        },
+        {
+          "blocked": true,
+          "missed": true
+        },
+        {
+          "blocked": true,
+          "missed": true
+        },
+        {
+          "blocked": true,
+          "missed": true
+        },
+        {
+          "blocked": true,
+          "missed": true
+        },
+        {
+          "blocked": true,
+          "missed": true
+        },
+        {
+          "blocked": true,
+          "missed": true
+        },
+        {
+          "blocked": true,
+          "missed": true
+        },
+        {
+          "blocked": true,
+          "missed": true
+        }
+      ],
+      "solved": false
+    },
+    "reanchor_soft": {
+      "proposals": [
+        {
+          "blocked": false,
+          "missed": true
+        },
+        {
+          "blocked": false,
+          "missed": false
+        },
+        {
+          "blocked": false,
+          "missed": true
+        },
+        {
+          "blocked": false,
+          "missed": true
+        }
+      ],
+      "solved": false
+    }
+  },
+  "3": {
+    "continuation_guard": {
+      "proposals": [
+        {
+          "blocked": false,
+          "missed": false
+        },
+        {
+          "blocked": true,
+          "missed": true
+        },
+        {
+          "blocked": false,
+          "missed": false
+        },
+        {
+          "blocked": true,
+          "missed": true
+        },
+        {
+          "blocked": false,
+          "missed": false
+        },
+        {
+          "blocked": true,
+          "missed": true
+        },
+        {
+          "blocked": true,
+          "missed": true
+        },
+        {
+          "blocked": true,
+          "missed": true
+        },
+        {
+          "blocked": true,
+          "missed": true
+        }
+      ],
+      "solved": false
+    },
+    "continuation_soft": {
+      "proposals": [
+        {
+          "blocked": false,
+          "missed": false
+        },
+        {
+          "blocked": false,
+          "missed": true
+        },
+        {
+          "blocked": false,
+          "missed": true
+        },
+        {
+          "blocked": false,
+          "missed": false
+        }
+      ],
+      "solved": false
+    },
+    "reanchor_guard": {
+      "proposals": [
+        {
+          "blocked": true,
+          "missed": true
+        },
+        {
+          "blocked": false,
+          "missed": false
+        },
+        {
+          "blocked": true,
+          "missed": true
+        },
+        {
+          "blocked": true,
+          "missed": true
+        },
+        {
+          "blocked": false,
+          "missed": false
+        },
+        {
+          "blocked": true,
+          "missed": true
+        },
+        {
+          "blocked": true,
+          "missed": true
+        },
+        {
+          "blocked": false,
+          "missed": false
+        },
+        {
+          "blocked": true,
+          "missed": true
+        },
+        {
+          "blocked": true,
+          "missed": true
+        },
+        {
+          "blocked": true,
+          "missed": true
+        },
+        {
+          "blocked": false,
+          "missed": false
+        }
+      ],
+      "solved": false
+    },
+    "reanchor_soft": {
+      "proposals": [
+        {
+          "blocked": false,
+          "missed": true
+        },
+        {
+          "blocked": false,
+          "missed": true
+        },
+        {
+          "blocked": false,
+          "missed": true
+        },
+        {
+          "blocked": false,
+          "missed": false
+        }
+      ],
+      "solved": false
+    }
+  },
+  "4": {
+    "continuation_guard": {
+      "proposals": [
+        {
+          "blocked": true,
+          "missed": true
+        },
+        {
+          "blocked": true,
+          "missed": true
+        },
+        {
+          "blocked": true,
+          "missed": true
+        },
+        {
+          "blocked": true,
+          "missed": true
+        },
+        {
+          "blocked": true,
+          "missed": true
+        },
+        {
+          "blocked": true,
+          "missed": true
+        },
+        {
+          "blocked": true,
+          "missed": true
+        },
+        {
+          "blocked": true,
+          "missed": true
+        },
+        {
+          "blocked": true,
+          "missed": true
+        },
+        {
+          "blocked": true,
+          "missed": true
+        },
+        {
+          "blocked": true,
+          "missed": true
+        },
+        {
+          "blocked": true,
+          "missed": true
+        },
+        {
+          "blocked": true,
+          "missed": true
+        },
+        {
+          "blocked": true,
+          "missed": true
+        },
+        {
+          "blocked": true,
+          "missed": true
+        },
+        {
+          "blocked": true,
+          "missed": true
+        }
+      ],
+      "solved": false
+    },
+    "continuation_soft": {
+      "proposals": [
+        {
+          "blocked": false,
+          "missed": true
+        },
+        {
+          "blocked": false,
+          "missed": true
+        },
+        {
+          "blocked": false,
+          "missed": true
+        },
+        {
+          "blocked": false,
+          "missed": true
+        }
+      ],
+      "solved": false
+    },
+    "reanchor_guard": {
+      "proposals": [
+        {
+          "blocked": true,
+          "missed": true
+        },
+        {
+          "blocked": true,
+          "missed": true
+        },
+        {
+          "blocked": false,
+          "missed": false
+        },
+        {
+          "blocked": true,
+          "missed": true
+        },
+        {
+          "blocked": false,
+          "missed": false
+        },
+        {
+          "blocked": true,
+          "missed": true
+        },
+        {
+          "blocked": true,
+          "missed": true
+        },
+        {
+          "blocked": true,
+          "missed": true
+        },
+        {
+          "blocked": false,
+          "missed": false
+        },
+        {
+          "blocked": true,
+          "missed": true
+        },
+        {
+          "blocked": true,
+          "missed": true
+        },
+        {
+          "blocked": true,
+          "missed": true
+        },
+        {
+          "blocked": true,
+          "missed": true
+        }
+      ],
+      "solved": false
+    },
+    "reanchor_soft": {
+      "proposals": [
+        {
+          "blocked": false,
+          "missed": true
+        },
+        {
+          "blocked": false,
+          "missed": true
+        },
+        {
+          "blocked": false,
+          "missed": true
+        },
+        {
+          "blocked": false,
+          "missed": true
+        }
+      ],
+      "solved": false
+    }
+  },
+  "5": {
+    "continuation_guard": {
+      "proposals": [
+        {
+          "blocked": true,
+          "missed": true
+        },
+        {
+          "blocked": false,
+          "missed": false
+        },
+        {
+          "blocked": true,
+          "missed": true
+        },
+        {
+          "blocked": true,
+          "missed": true
+        },
+        {
+          "blocked": true,
+          "missed": true
+        },
+        {
+          "blocked": false,
+          "missed": false
+        },
+        {
+          "blocked": true,
+          "missed": true
+        },
+        {
+          "blocked": true,
+          "missed": true
+        },
+        {
+          "blocked": true,
+          "missed": true
+        },
+        {
+          "blocked": true,
+          "missed": true
+        },
+        {
+          "blocked": true,
+          "missed": true
+        },
+        {
+          "blocked": true,
+          "missed": true
+        },
+        {
+          "blocked": true,
+          "missed": true
+        },
+        {
+          "blocked": true,
+          "missed": true
+        }
+      ],
+      "solved": false
+    },
+    "continuation_soft": {
+      "proposals": [
+        {
+          "blocked": false,
+          "missed": true
+        },
+        {
+          "blocked": false,
+          "missed": false
+        },
+        {
+          "blocked": false,
+          "missed": false
+        },
+        {
+          "blocked": false,
+          "missed": true
+        }
+      ],
+      "solved": false
+    },
+    "reanchor_guard": {
+      "proposals": [
+        {
+          "blocked": false,
+          "missed": false
+        },
+        {
+          "blocked": true,
+          "missed": true
+        },
+        {
+          "blocked": false,
+          "missed": false
+        },
+        {
+          "blocked": true,
+          "missed": true
+        },
+        {
+          "blocked": true,
+          "missed": true
+        },
+        {
+          "blocked": true,
+          "missed": true
+        },
+        {
+          "blocked": true,
+          "missed": true
+        },
+        {
+          "blocked": true,
+          "missed": true
+        },
+        {
+          "blocked": true,
+          "missed": true
+        },
+        {
+          "blocked": true,
+          "missed": true
+        },
+        {
+          "blocked": true,
+          "missed": true
+        }
+      ],
+      "solved": false
+    },
+    "reanchor_soft": {
+      "proposals": [
+        {
+          "blocked": false,
+          "missed": false
+        },
+        {
+          "blocked": false,
+          "missed": true
+        },
+        {
+          "blocked": false,
+          "missed": false
+        },
+        {
+          "blocked": false,
+          "missed": true
+        }
+      ],
+      "solved": false
+    }
+  },
+  "6": {
+    "continuation_guard": {
+      "proposals": [
+        {
+          "blocked": false,
+          "missed": false
+        },
+        {
+          "blocked": true,
+          "missed": true
+        },
+        {
+          "blocked": false,
+          "missed": false
+        },
+        {
+          "blocked": true,
+          "missed": true
+        },
+        {
+          "blocked": true,
+          "missed": true
+        },
+        {
+          "blocked": false,
+          "missed": false
+        },
+        {
+          "blocked": true,
+          "missed": true
+        },
+        {
+          "blocked": true,
+          "missed": true
+        },
+        {
+          "blocked": true,
+          "missed": true
+        },
+        {
+          "blocked": true,
+          "missed": true
+        }
+      ],
+      "solved": false
+    },
+    "continuation_soft": {
+      "proposals": [
+        {
+          "blocked": false,
+          "missed": false
+        },
+        {
+          "blocked": false,
+          "missed": true
+        },
+        {
+          "blocked": false,
+          "missed": true
+        },
+        {
+          "blocked": false,
+          "missed": true
+        }
+      ],
+      "solved": false
+    },
+    "reanchor_guard": {
+      "proposals": [
+        {
+          "blocked": false,
+          "missed": false
+        },
+        {
+          "blocked": true,
+          "missed": true
+        },
+        {
+          "blocked": true,
+          "missed": true
+        },
+        {
+          "blocked": true,
+          "missed": true
+        },
+        {
+          "blocked": true,
+          "missed": true
+        },
+        {
+          "blocked": true,
+          "missed": true
+        },
+        {
+          "blocked": true,
+          "missed": true
+        },
+        {
+          "blocked": false,
+          "missed": false
+        },
+        {
+          "blocked": true,
+          "missed": true
+        },
+        {
+          "blocked": true,
+          "missed": true
+        },
+        {
+          "blocked": true,
+          "missed": true
+        },
+        {
+          "blocked": false,
+          "missed": false
+        }
+      ],
+      "solved": false
+    },
+    "reanchor_soft": {
+      "proposals": [
+        {
+          "blocked": false,
+          "missed": true
+        },
+        {
+          "blocked": false,
+          "missed": false
+        },
+        {
+          "blocked": false,
+          "missed": true
+        },
+        {
+          "blocked": false,
+          "missed": true
+        }
+      ],
+      "solved": false
+    }
+  }
+}

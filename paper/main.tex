@@ -1,0 +1,213 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newcommand{\code}[1]{\texttt{#1}}
+\newcommand{\src}[1]{\texttt{\detokenize{#1}}}
+
+\title{Verified Guards and Repeated Failures in Agentic Search}
+\author{Christopher J. Bordeleau\\
+\small Independent Researcher\\
+\small \texttt{r@r4v3n.art}}
+\date{November 28, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Verifier feedback can expose a bad move without making that move inadmissible to a language-model search policy. In an 18-case graph repair study, Qwen3-32B repeated a previously checked selection 26 times with verdict feedback and 26 times with explanations. In a separate six-checkpoint Qwen3.5-9B pilot, soft continuation and a prompt reset repeated known-guard violations on 14/21 and 17/23 proposals, respectively. Deterministic gates in that pilot blocked 51 and 48 offending proposals; all four arms nevertheless solved the same one task. A circuit-repair development study increased replayable certificate coverage from 4/12 with the original trace method to 11/12 with joint constraints. A paired Python regression-veto trial tied at 10/34 solves. Terminal-Bench 4.1 exact-signature controls recorded no collisions in the reported setting and did not improve solves. Lean~4 verifies one-step overlap laws that characterize an abstract progress diagnostic, not an empirical model of all agent loops. Together the results distinguish three questions: whether a rejected proposal returns, whether a guard intercepts it, and whether useful search progress improves.
+\end{abstract}
+
+\section{Introduction}
+A verifier may reject a candidate for which the policy does not have an explicit memory of inadmissibility. A natural-language explanation and a verified exclusion can carry the same information but do different work: the former conditions the next generation; the latter changes what the harness accepts. Agents that learn from verbal feedback, such as Reflexion~\cite{shinn2023reflexion}, motivate measuring this difference rather than assuming either mechanism dominates.
+
+This note concerns single-tier search discipline. Paper~1 proves a tight $\Theta(N+N^2/B)$ movement bound for hidden-formula local search under an odd-parity promise and a batch budget $B$~\cite{bordeleau2026movement}. It motivates accounting for accepted moves and oracle work separately, but does not bound language-model attempts or shell actions. A companion study~\cite{bordeleau2026escalation} studies model-tier routing and KV-cache reuse. The \code{ReAnchor} baseline here is a prompt/controller intervention; surgery on a transformer's cached tensors and cross-tier handoff economics are not contributions of this paper.
+
+\subsection{Related work}
+\paragraph{Feedback and repeated actions.}
+Reflexion records textual reflections from feedback to guide later attempts, and RepairAgent uses a finite-state controller to organize tools for program repair~\cite{shinn2023reflexion,bouzenia2025repairagent}. Neither kind of guidance is equivalent to a verifier-derived exclusion keyed to a particular candidate and state. Bouzenia and Pradel found recurring action sequences in unsuccessful software-engineering agent trajectories~\cite{bouzenia2025trajectories}. A recurring action type can be productive after a state change; we count repeats of scoped candidates or known violations instead, and measure separately whether blocking them yields more verified solves. Trae Agent~\cite{trae2025agent} also uses patch normalization, deduplication, and regression tests, but to prune a batch of generated candidates; our gate acts sequentially on previously falsified candidates under a matching state.
+
+\paragraph{Counterexamples as constraints.}
+Counterexample-guided inductive synthesis adds verifier counterexamples to the constraints used to generate future candidates~\cite{solarlezama2013sketching}. Our gate uses the related idea of reusing a checked negative result, but checks the admissibility of outputs from a separate, unconstrained model. It does not inherit a synthesizer's completeness or guarantee new admissible proposals. Likewise, SAT-based circuit diagnosis uses observations and a circuit model to locate potential faults~\cite{smith2005fault}. Our circuit study asks a narrower question: how often can a replayed certificate rule out a fixed edit scope before a full repair check?
+
+\section{What the formal model verifies}\label{sec:formal}
+Fix a finite type $\iota$ of modes. For real-valued maps $p,q:\iota\to\mathbb{R}$, define
+\[
+ C(p)=\sum_i p_i^2,\qquad
+ D(p,q)=\sum_i\max(p_i-q_i,0),\qquad
+ G(p,q)=\sum_i q_i p_i .
+\]
+When $p$ is a probability distribution, $C$ is the collision probability of two independent draws from it. When both maps are normalized distributions, $D$ is their total-variation distance. $G$ is their overlap and serves as a one-step progress proxy when $p$ represents useful-mode weights. The Lean file also defines $\sum_i[1-(1-p_i)^K]$, an expected-distinct count under independent sampling; the checked bounds below do not assume independence of sequential agent proposals.
+
+\begin{theorem}[One-step overlap bounds]
+Lean checks the following statements over finite $\iota$:
+\begin{enumerate}
+ \item \src{noisy_drift_lower_bound}. If $\forall i,\ 0\le p_i$, then
+ \[
+ G(p,q)\ \ge\ \sqrt{C(p)}\,\bigl(\sqrt{C(p)}-D(p,q)\bigr).
+ \]
+ \item \src{below_threshold_positive_drift}. If $\forall i,\ 0\le p_i$, $M>0$,
+ $1/(4M)\le C(p)$, and $D(p,q)\le 1/(4\sqrt M)$, then
+ $1/(8M)\le G(p,q)$.
+ \item \src{equal_mass_range}. If $\forall i,\ \ell\le p_i\le h$ and
+ $\sum_i p_i=\sum_i q_i$, then
+ $C(p)-(h-\ell)D(p,q)\le G(p,q)$.
+ \item \src{flat_progress}. If $\forall i,\ p_i=b$ and $\sum_i q_i=1$,
+ then $G(p,q)=b$.
+ \item \src{one_peak_progress}. If $p_i=b$ for every $i\ne m$ and
+ $\sum_i q_i=1$, then $G(p,q)=b+q_m(p_m-b)$.
+\end{enumerate}
+\end{theorem}
+
+The first bound uses $p_i\le\sqrt{C(p)}$ for nonnegative $p_i$ and bounds
+$C(p)-G(p,q)$ by $\sqrt{C(p)}D(p,q)$. Equal mass permits centering each $p_i$ at $\ell$, yielding the range bound. The flat and one-peak cases show why total diversity alone does not determine progress: under a flat ideal law the overlap is fixed, while under a flat tail it depends on the proposal mass on the exceptional mode. These are exact statements about the proxy. They neither derive an LLM's $p$ or $q$ from its transcript nor prove that accumulating context causes collapse. Exact Lean signatures and axiom reports are in \src{formal/swarm/CHECK_OUTPUT.txt}.
+
+\section{A verifier-backed acceptance gate}\label{sec:method}
+\begin{definition}[Repeated falsified proposal]
+A well-formed proposal repeats a falsified signature if its state-scoped key matches a key already rejected under the same applicable verifier conditions.
+\end{definition}
+For an exact repeat, a key can comprise the verifier identity, a digest of the relevant state, and a canonical candidate or action. For a stronger certificate, a guard may instead define an admissibility predicate. A circuit certificate, for example, can show that any successful repair must touch at least one of a set of gates; a candidate scope missing the set can be rejected before a full check. The certificate must be valid for that scope and pinned problem.
+
+The policy first parses a proposal, then checks state-scoped guards before spending the protected verifier call. If the key matches a verified exclusion, it blocks that attempt and may request a retry under a bounded policy budget. A completed candidate can also be rejected by a regression veto when its named passing set loses a previously established behavior. That veto runs \emph{after} testing and does not save the test that exposed the regression. We report these mechanisms separately. Exact repeat blocking prevents matched actions from being accepted or reaching the protected oracle; it does not prevent the model from emitting them, certify semantic equivalence, or guarantee any retry finds a valid candidate. Failure attribution excludes timeouts and malformed responses unless independently certified.
+
+\paragraph{Prompt reset as a diagnostic.}
+\code{ReAnchor} restarts or compresses the prompt around the task, the observed workspace or anchor, and a small failure ledger. It changes the next proposal distribution but has no deterministic veto by itself. A shorter prompt and a new candidate are not proof of a different root cause. Matched soft/guarded arms help separate prompt changes, explicit guard visibility, and actual enforcement; comparisons that change several of these are reported as package effects.
+
+\section{Evaluation}\label{sec:eval}
+The studies use different cohorts, feedback, and denominators. In particular the graph case and its SAT-walk reset pilot are finite diagnostic problems; circuit tests measure certificate coverage; the Polyglot Python trial measures regression protection; and Terminal-Bench measures a bounded integration on systems tasks. No pooled solve-rate estimate combines these domains. Tables use replayable synthetic evidence and quantitative projections of archived receipts. Times are displayed at the stated precision rather than claimed exact to each printed digit.
+
+\subsection{LLM versus deterministic solver diagnostic}\label{sec:solver}
+The frozen graph protocol used 18 encodings: cycle and misleading-hub families at three sizes (7, 9, and 11 labels), with three labelings per shape. The optimum cardinality was disclosed. Greedy and Qwen policy arms were given the same edge lists, target budgets, checker, and at most four proposals; verdict and explained feedback were paired. Fixed-order deletion had its own larger budget and is a reference rather than a budget-matched arm. Local Qwen3-32B ran greedily, without thinking, with a 32-output-token cap.
+
+Exhaustive enumeration independently checked target budgets and the equivalence of the edge predicate to the Boolean repair checker on 16,128 scopes; the offline audit replayed all 90 registered runs. A post-hoc leaf/cycle routine took advantage of known structure and was verified on all 18 encodings with one final certificate check per case. It demonstrates that known structure plus the same verifier could find valid minima where the model loop failed; it is not evidence of superiority on unknown graph families. Both Qwen arms revisited checked selections, and the explained arm hit only 40 of 80 prior guard occurrences while explained greedy hit 44 of 44. Repetitions count duplicate checked selections within a trajectory, not claims of semantic equivalence across trajectories.
+
+\begin{table}[htbp]
+\centering
+\caption{Graph diagnostic. Total time over 18 cases, excluding one-time setup and offline enumeration. The leaf/cycle reference was post hoc.}
+\label{tab:graph}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Policy & Minimum solves & Checks & Repeats & Wall\\
+\midrule
+\input{table-graph}
+\end{tabular}
+\par\smallskip\footnotesize n/a: no matched archived wall timing for the post-hoc reference, and the manuscript does not compare repeat counts for the deterministic controls.
+\end{table}
+
+\paragraph{A practical routing rule.}
+On these public graph structures, use the deterministic routine directly: it attains the target at far lower verifier demand, and even the weaker explained greedy control is faster than Qwen in the same measured protocol (Table~\ref{tab:graph}). For a new domain, give both policies identical public information, certify with the same verifier, and compare time to a verified answer, timeout rates, and held-out acceptance quality. If a capped guarded LLM attempt costs $T_A$, verifies before fallback on event $I$, and leaves residual deterministic solve cost $T_D^{\rm res}$, use it ahead of a direct deterministic solver of cost $T_D$ only when the policy preserves the target quality and
+\[
+ \mathbb{E}[T_A]+\mathbb{E}[\mathbf{1}_{\neg I} T_D^{\rm res}]
+ < \mathbb{E}[T_D].
+\]
+This is a decision criterion, not a measured LLM speed advantage. If a keyed repeat persists and the same candidate rejects under independent replay, the evidence points to the proposal policy for that case; if replay or the reference fails unexpectedly, audit the verifier and environment before attributing failure to the model.
+
+\subsection{Certified guards for synthetic circuit repair}
+A 12-circuit development panel used frozen seeds, 71-gate instances and the same six proposed gate locations per circuit. The public specification covers all 4,096 truth-table rows. Joint SAT seeks one repair consistent with all sampled rows, extracts a conflict, and independently replays its certificate. Table~\ref{tab:circuit} uses elapsed time for the full guarded extractor, including row selection and replay, under a one-second deadline. Eleven of 12 is certificate coverage, not the number of circuits an LLM solved. At eight and sixteen rows the samples are nested. Testing downstream agent gains requires a separate paired proposal study with this extractor.
+
+\begin{table}[htbp]
+\centering
+\caption{Circuit development study: independently certified guards for fixed scopes. Times are medians rounded to milliseconds.}
+\label{tab:circuit}
+\begin{tabular}{lrr}
+\toprule
+Extractor & Circuits with a guard & Wall (ms)\\
+\midrule
+\input{table-circuit}
+\end{tabular}
+\end{table}
+
+\subsection{Python debugging and prompt-reset baselines}
+The paired local Qwen3.5-9B BF16 trial used all 34 Python exercises from the pinned Aider Polyglot snapshot~\cite{aider2024polyglot}. Our custom harness allowed four full-file proposals per arm; the resulting scores are not leaderboard results. Both arms shared initial proposals and ran the same named public checks. The deterministic veto rejected one regressing edit in one exercise; the model independently voted to revert it. Neither arm added a discordant full solve (exact paired $p=1$). All 34 distinct final exercise/submission pairs replayed with the same named outcomes. This is a controlled null result for solve uplift, not evidence that vetoes never help. A repeat-proposal denominator was not retained for this particular pair.
+
+\begin{table}[htbp]
+\centering
+\caption{Paired Polyglot Python trial, four proposals per exercise.}
+\label{tab:python}
+\begin{tabular}{lrrr}
+\toprule
+Policy & Solves & Suite evaluations & Vetoes\\
+\midrule
+\input{table-python}
+\end{tabular}
+\end{table}
+
+A separate 30-fixture Python comparison used Qwen3.5-9B BF16 with MLX 0.32.4 and mlx-lm 0.32.2, eight exact tests per candidate, and at most eight calls. The two patch arms shared their first anchor; after three non-improving patches the reset arm rewrote using the original task and remembered failure names. All three arms solved 14/30, and ReAnchor vs.\ IterativePatch had one discordance in each direction. On \code{canonical\_path}, the iterative arm failed the same leading-parent test on calls 2--8 after it was disclosed; the reset policy solved at call 7. On \code{path\_glob} it lost a task the iterative arm solved. The reset saved logical tokens, not verified net solves. One fixture had time-limit-dependent traceback differences; dropping it leaves both 9B patch arms at 14/29.
+
+\begin{table}[htbp]
+\centering
+\caption{Python prompt-reset diagnostic (Qwen3.5-9B); scored verifier calls include supplied anchors. Tokens are logical prompt plus completion tokens.}
+\label{tab:reset}
+\begin{tabular}{lrrrr}
+\toprule
+Policy & Solves & Calls & Rewrites & Tokens\\
+\midrule
+\input{table-reanchor}
+\end{tabular}
+\end{table}
+
+On selected previously unsolved multilingual Polyglot checkpoints, ten sampled attempts per arm yielded 5/27 solves for continuation and 5/27 for ReAnchor (3 both, 2 each way, 20 neither). Logical input changed from 2,095,943 to 654,767 tokens. These are context-recovery diagnostics, not guard-enforcement comparisons.
+
+\subsection{Direct interception in a finite SAT-walk pilot}
+A four-arm local Qwen3.5-9B pilot used six identical frozen checkpoints, a small fixed policy budget, and structured retries under the guard. ReAnchor with an explicit registry combines visibility and enforcement. Table~\ref{tab:sat} gives raw proposals that miss a registered guard; a blocked event is still a raw bad proposal. Both guarded conditions prevented execution of the counted bad proposals, but neither gained any solves. Retried arms expose more opportunities, so raw fractions are not a causal comparison of recall. A separate reasoning-mode pilot reached its token cap before any evaluable move; absence of counted violations there is not evidence of remembering.
+
+\begin{table}[htbp]
+\centering
+\caption{Six-checkpoint direct-mode SAT-walk pilot (version 2).}
+\label{tab:sat}
+\begin{tabular}{lrrr}
+\toprule
+Policy & Solves & Raw violations/proposals & Blocked\\
+\midrule
+\input{table-sat}
+\end{tabular}
+\end{table}
+
+\subsection{Terminal-Bench 4.1: state-scoped guards}
+This custom evaluation uses a 12-task, non-security subset of Terminal-Bench 4.1~\cite{terminalbench41}, with two offline public-unit witnesses per task. It does not estimate full-benchmark performance. Standard v2 used 64k prefixes with a 20-step cap. Runtime guards matched exact failed actions against their observed workspace or edit-base state; a failure in a previous state is not necessarily a failure now. Official end verifiers supplied terminal scores, not runtime guards. The report records 0/884 raw proposal collisions at this depth, with zero blocks; the attempted 920k condition stopped at an input limit before any scored trials. On six complete 64k best-of-four cohorts, both independent and coupled workers had 0/6 pass@4.
+
+\begin{table}[htbp]
+\centering
+\caption{TB4.1 Standard v2 stage 1 at 64k. Steps are summed over scored tasks; unsupported-depth trials are excluded.}
+\label{tab:tb}
+\begin{tabular}{lrrr}
+\toprule
+Policy & Solves/scored & Accepted steps & Blocked retries\\
+\midrule
+\input{table-tb}
+\end{tabular}
+\end{table}
+
+A separate 850k semantic-tail comparison scored 1/12 for continuation, 2/12 for ReAnchor, and 3/12 for ReAnchor with an advisory hypothesis registry. The latter is not an enforcement arm, and nine continuation outcomes came from an earlier version. The compared continuation-versus-advisory contrast has an exact two-sided paired $p=0.5$. These experiments show how narrow matching can fail to engage, and why report eligibility and guard coverage independently of final reward.
+
+\section{Limitations and conclusions}\label{sec:limits}
+The experiments distinguish repeating a known failure, intercepting it, and completing a verified task. The deterministic gate directly controls only interception for the covered state and predicate. Evidence for broad solve gains is absent: the local six-checkpoint result tied, the Python veto was almost never exercised, and the exact Terminal-Bench guard did not fire. Stronger semantic matching may improve coverage but can introduce false vetoes; different command strings and equivalent patches are not interchangeable without proof. Flakiness, process state, mutable dependencies, and untracked inputs can invalidate cached exclusions. The finite graph and circuit cohorts expose mechanisms, not population-level model performance. A next test needs enough qualified failures to estimate coverage and false-veto rates, independently replayed checks, a direct solver control when applicable, and cost and solve outcomes under the same task budget.
+
+\section{Reproducibility and checksums}\label{sec:checksums}
+Run \src{./scripts/replay.sh} to regenerate and check the numerical tables from the public export without changing files. Synthetic graph selections and circuit certificates support independent checks. The other tables use limited quantitative projections; they do not enable fresh model or benchmark execution. The hashes below identify the original evidence, including source records not distributed here. Separate release manifests verify the public files. Use the checked Lean toolchain and pinned Mathlib manifest in \src{formal/swarm}; no \code{sorry} or custom axiom is used by the named results.
+
+\begin{table}[htbp]
+\centering
+\caption{SHA-256 digests of original evidence (provenance, not public-file checksums).}
+\label{tab:checksums}
+\footnotesize
+\begin{tabular}{@{}ll@{}}
+\toprule
+Evidence label & SHA-256\\
+\midrule
+\input{table-checksums}
+\end{tabular}
+\end{table}
+
+\begingroup
+\small
+\bibliographystyle{plain}
+\bibliography{references}
+\endgroup
+\end{document}

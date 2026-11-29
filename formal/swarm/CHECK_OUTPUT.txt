@@ -1,0 +1,18 @@
+SatWalk.SwarmDiagnostic.noisy_drift_lower_bound.{u_1} {ι : Type u_1} [Fintype ι] (p q : ι → ℝ)
+  (hp : ∀ (c : ι), 0 ≤ p c) : √(collisionProb p) * (√(collisionProb p) - tvDeficit p q) ≤ expectedProgress p q
+SatWalk.SwarmDiagnostic.below_threshold_positive_drift.{u_1} {ι : Type u_1} [Fintype ι] (p q : ι → ℝ)
+  (hp : ∀ (c : ι), 0 ≤ p c) {M_eff : ℝ} (hM : 0 < M_eff) (hcoll : 1 / (4 * M_eff) ≤ collisionProb p)
+  (herr : tvDeficit p q ≤ 1 / (4 * √M_eff)) : 1 / (8 * M_eff) ≤ expectedProgress p q
+SatWalk.SwarmDiagnostic.equal_mass_range.{u_1} {ι : Type u_1} [Fintype ι] (p q : ι → ℝ) {lo hi : ℝ}
+  (h : ∀ (i : ι), lo ≤ p i ∧ p i ≤ hi) (balance : ∑ i, p i = ∑ i, q i) :
+  collisionProb p - (hi - lo) * tvDeficit p q ≤ expectedProgress p q
+SatWalk.SwarmDiagnostic.flat_progress.{u_1} {ι : Type u_1} [Fintype ι] (p q : ι → ℝ) {b : ℝ} (flat : ∀ (i : ι), p i = b)
+  (normalized : ∑ i, q i = 1) : expectedProgress p q = b
+SatWalk.SwarmDiagnostic.one_peak_progress.{u_1} {ι : Type u_1} [Fintype ι] (p q : ι → ℝ) (master : ι) {b : ℝ}
+  (tail : ∀ (i : ι), i ≠ master → p i = b) (normalized : ∑ i, q i = 1) :
+  expectedProgress p q = b + q master * (p master - b)
+'SatWalk.SwarmDiagnostic.noisy_drift_lower_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SatWalk.SwarmDiagnostic.below_threshold_positive_drift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SatWalk.SwarmDiagnostic.equal_mass_range' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SatWalk.SwarmDiagnostic.flat_progress' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SatWalk.SwarmDiagnostic.one_peak_progress' depends on axioms: [propext, Classical.choice, Quot.sound]

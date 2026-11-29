@@ -1,0 +1,484 @@
+{
+  "trials": [
+    {
+      "accepted_steps": 20,
+      "arm": "continuation_soft",
+      "blocked_retries": 0,
+      "depth": 64000,
+      "scored": true,
+      "solved": false,
+      "task": 9,
+      "worker": 0
+    },
+    {
+      "accepted_steps": 7,
+      "arm": "continuation_soft",
+      "blocked_retries": 0,
+      "depth": 64000,
+      "scored": true,
+      "solved": true,
+      "task": 10,
+      "worker": 0
+    },
+    {
+      "accepted_steps": 12,
+      "arm": "continuation_soft",
+      "blocked_retries": 0,
+      "depth": 64000,
+      "scored": true,
+      "solved": false,
+      "task": 12,
+      "worker": 0
+    },
+    {
+      "accepted_steps": 20,
+      "arm": "continuation_soft",
+      "blocked_retries": 0,
+      "depth": 64000,
+      "scored": true,
+      "solved": false,
+      "task": 1,
+      "worker": 0
+    },
+    {
+      "accepted_steps": 17,
+      "arm": "continuation_soft",
+      "blocked_retries": 0,
+      "depth": 64000,
+      "scored": true,
+      "solved": false,
+      "task": 11,
+      "worker": 0
+    },
+    {
+      "accepted_steps": 20,
+      "arm": "continuation_soft",
+      "blocked_retries": 0,
+      "depth": 64000,
+      "scored": true,
+      "solved": false,
+      "task": 5,
+      "worker": 0
+    },
+    {
+      "accepted_steps": 19,
+      "arm": "continuation_soft",
+      "blocked_retries": 0,
+      "depth": 64000,
+      "scored": true,
+      "solved": false,
+      "task": 3,
+      "worker": 0
+    },
+    {
+      "accepted_steps": 11,
+      "arm": "continuation_soft",
+      "blocked_retries": 0,
+      "depth": 64000,
+      "scored": true,
+      "solved": false,
+      "task": 6,
+      "worker": 0
+    },
+    {
+      "accepted_steps": 19,
+      "arm": "continuation_soft",
+      "blocked_retries": 0,
+      "depth": 64000,
+      "scored": true,
+      "solved": true,
+      "task": 2,
+      "worker": 0
+    },
+    {
+      "accepted_steps": 18,
+      "arm": "continuation_soft",
+      "blocked_retries": 0,
+      "depth": 64000,
+      "scored": true,
+      "solved": false,
+      "task": 4,
+      "worker": 0
+    },
+    {
+      "accepted_steps": 15,
+      "arm": "continuation_soft",
+      "blocked_retries": 0,
+      "depth": 64000,
+      "scored": true,
+      "solved": false,
+      "task": 7,
+      "worker": 0
+    },
+    {
+      "accepted_steps": 15,
+      "arm": "continuation_soft",
+      "blocked_retries": 0,
+      "depth": 64000,
+      "scored": true,
+      "solved": false,
+      "task": 8,
+      "worker": 0
+    },
+    {
+      "accepted_steps": 20,
+      "arm": "continuation_guard",
+      "blocked_retries": 0,
+      "depth": 64000,
+      "scored": true,
+      "solved": false,
+      "task": 9,
+      "worker": 0
+    },
+    {
+      "accepted_steps": 10,
+      "arm": "continuation_guard",
+      "blocked_retries": 0,
+      "depth": 64000,
+      "scored": true,
+      "solved": true,
+      "task": 10,
+      "worker": 0
+    },
+    {
+      "accepted_steps": 9,
+      "arm": "continuation_guard",
+      "blocked_retries": 0,
+      "depth": 64000,
+      "scored": true,
+      "solved": true,
+      "task": 12,
+      "worker": 0
+    },
+    {
+      "accepted_steps": 20,
+      "arm": "continuation_guard",
+      "blocked_retries": 0,
+      "depth": 64000,
+      "scored": true,
+      "solved": false,
+      "task": 1,
+      "worker": 0
+    },
+    {
+      "accepted_steps": 19,
+      "arm": "continuation_guard",
+      "blocked_retries": 0,
+      "depth": 64000,
+      "scored": true,
+      "solved": false,
+      "task": 11,
+      "worker": 0
+    },
+    {
+      "accepted_steps": 20,
+      "arm": "continuation_guard",
+      "blocked_retries": 0,
+      "depth": 64000,
+      "scored": true,
+      "solved": false,
+      "task": 5,
+      "worker": 0
+    },
+    {
+      "accepted_steps": 20,
+      "arm": "continuation_guard",
+      "blocked_retries": 0,
+      "depth": 64000,
+      "scored": true,
+      "solved": false,
+      "task": 3,
+      "worker": 0
+    },
+    {
+      "accepted_steps": 14,
+      "arm": "continuation_guard",
+      "blocked_retries": 0,
+      "depth": 64000,
+      "scored": true,
+      "solved": false,
+      "task": 6,
+      "worker": 0
+    },
+    {
+      "accepted_steps": 19,
+      "arm": "continuation_guard",
+      "blocked_retries": 0,
+      "depth": 64000,
+      "scored": true,
+      "solved": false,
+      "task": 2,
+      "worker": 0
+    },
+    {
+      "accepted_steps": 18,
+      "arm": "continuation_guard",
+      "blocked_retries": 0,
+      "depth": 64000,
+      "scored": true,
+      "solved": false,
+      "task": 4,
+      "worker": 0
+    },
+    {
+      "accepted_steps": 17,
+      "arm": "continuation_guard",
+      "blocked_retries": 0,
+      "depth": 64000,
+      "scored": true,
+      "solved": false,
+      "task": 7,
+      "worker": 0
+    },
+    {
+      "accepted_steps": 17,
+      "arm": "continuation_guard",
+      "blocked_retries": 0,
+      "depth": 64000,
+      "scored": true,
+      "solved": false,
+      "task": 8,
+      "worker": 0
+    },
+    {
+      "accepted_steps": 20,
+      "arm": "reanchor_soft",
+      "blocked_retries": 0,
+      "depth": 64000,
+      "scored": true,
+      "solved": false,
+      "task": 9,
+      "worker": 0
+    },
+    {
+      "accepted_steps": 10,
+      "arm": "reanchor_soft",
+      "blocked_retries": 0,
+      "depth": 64000,
+      "scored": true,
+      "solved": true,
+      "task": 10,
+      "worker": 0
+    },
+    {
+      "accepted_steps": 9,
+      "arm": "reanchor_soft",
+      "blocked_retries": 0,
+      "depth": 64000,
+      "scored": true,
+      "solved": false,
+      "task": 12,
+      "worker": 0
+    },
+    {
+      "accepted_steps": 20,
+      "arm": "reanchor_soft",
+      "blocked_retries": 0,
+      "depth": 64000,
+      "scored": true,
+      "solved": true,
+      "task": 1,
+      "worker": 0
+    },
+    {
+      "accepted_steps": 20,
+      "arm": "reanchor_soft",
+      "blocked_retries": 0,
+      "depth": 64000,
+      "scored": true,
+      "solved": false,
+      "task": 11,
+      "worker": 0
+    },
+    {
+      "accepted_steps": 20,
+      "arm": "reanchor_soft",
+      "blocked_retries": 0,
+      "depth": 64000,
+      "scored": true,
+      "solved": false,
+      "task": 5,
+      "worker": 0
+    },
+    {
+      "accepted_steps": 20,
+      "arm": "reanchor_soft",
+      "blocked_retries": 0,
+      "depth": 64000,
+      "scored": true,
+      "solved": false,
+      "task": 3,
+      "worker": 0
+    },
+    {
+      "accepted_steps": 9,
+      "arm": "reanchor_soft",
+      "blocked_retries": 0,
+      "depth": 64000,
+      "scored": true,
+      "solved": false,
+      "task": 6,
+      "worker": 0
+    },
+    {
+      "accepted_steps": 15,
+      "arm": "reanchor_soft",
+      "blocked_retries": 0,
+      "depth": 64000,
+      "scored": true,
+      "solved": false,
+      "task": 2,
+      "worker": 0
+    },
+    {
+      "accepted_steps": 19,
+      "arm": "reanchor_soft",
+      "blocked_retries": 0,
+      "depth": 64000,
+      "scored": true,
+      "solved": false,
+      "task": 4,
+      "worker": 0
+    },
+    {
+      "accepted_steps": 16,
+      "arm": "reanchor_soft",
+      "blocked_retries": 0,
+      "depth": 64000,
+      "scored": true,
+      "solved": false,
+      "task": 7,
+      "worker": 0
+    },
+    {
+      "accepted_steps": 18,
+      "arm": "reanchor_soft",
+      "blocked_retries": 0,
+      "depth": 64000,
+      "scored": true,
+      "solved": false,
+      "task": 8,
+      "worker": 0
+    },
+    {
+      "accepted_steps": 18,
+      "arm": "reanchor_guard",
+      "blocked_retries": 0,
+      "depth": 64000,
+      "scored": true,
+      "solved": false,
+      "task": 9,
+      "worker": 0
+    },
+    {
+      "accepted_steps": 11,
+      "arm": "reanchor_guard",
+      "blocked_retries": 0,
+      "depth": 64000,
+      "scored": true,
+      "solved": false,
+      "task": 10,
+      "worker": 0
+    },
+    {
+      "accepted_steps": 10,
+      "arm": "reanchor_guard",
+      "blocked_retries": 0,
+      "depth": 64000,
+      "scored": true,
+      "solved": true,
+      "task": 12,
+      "worker": 0
+    },
+    {
+      "accepted_steps": 20,
+      "arm": "reanchor_guard",
+      "blocked_retries": 0,
+      "depth": 64000,
+      "scored": true,
+      "solved": false,
+      "task": 1,
+      "worker": 0
+    },
+    {
+      "accepted_steps": 19,
+      "arm": "reanchor_guard",
+      "blocked_retries": 0,
+      "depth": 64000,
+      "scored": true,
+      "solved": false,
+      "task": 11,
+      "worker": 0
+    },
+    {
+      "accepted_steps": 20,
+      "arm": "reanchor_guard",
+      "blocked_retries": 0,
+      "depth": 64000,
+      "scored": true,
+      "solved": false,
+      "task": 5,
+      "worker": 0
+    },
+    {
+      "accepted_steps": 17,
+      "arm": "reanchor_guard",
+      "blocked_retries": 0,
+      "depth": 64000,
+      "scored": true,
+      "solved": false,
+      "task": 3,
+      "worker": 0
+    },
+    {
+      "accepted_steps": 10,
+      "arm": "reanchor_guard",
+      "blocked_retries": 0,
+      "depth": 64000,
+      "scored": true,
+      "solved": false,
+      "task": 6,
+      "worker": 0
+    },
+    {
+      "accepted_steps": 14,
+      "arm": "reanchor_guard",
+      "blocked_retries": 0,
+      "depth": 64000,
+      "scored": true,
+      "solved": false,
+      "task": 2,
+      "worker": 0
+    },
+    {
+      "accepted_steps": 14,
+      "arm": "reanchor_guard",
+      "blocked_retries": 0,
+      "depth": 64000,
+      "scored": true,
+      "solved": false,
+      "task": 4,
+      "worker": 0
+    },
+    {
+      "accepted_steps": 17,
+      "arm": "reanchor_guard",
+      "blocked_retries": 0,
+      "depth": 64000,
+      "scored": true,
+      "solved": false,
+      "task": 7,
+      "worker": 0
+    },
+    {
+      "accepted_steps": 17,
+      "arm": "reanchor_guard",
+      "blocked_retries": 0,
+      "depth": 64000,
+      "scored": true,
+      "solved": false,
+      "task": 8,
+      "worker": 0
+    }
+  ]
+}
