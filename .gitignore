@@ -20,3 +20,6 @@ paper/main.log
 paper/main.bbl
 paper/main.blg
 paper/main.out
+# Paper 2 v2 outputs are private by default.
+/runs/
+steps.jsonl

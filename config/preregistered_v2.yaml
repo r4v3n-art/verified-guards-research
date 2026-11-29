@@ -1,0 +1,13 @@
+{
+  "protocol": "paper2-v2-draft.1",
+  "max_model_calls": 8,
+  "max_tokens": 4096,
+  "seeds": [3107, 6203, 9311],
+  "selection_seed": "verified-guards-v2-2026-11",
+  "reanchor_after_calls": 2,
+  "calibration": {"polyglot": 20, "discrete_repair": 15, "solve_min": 0.25, "solve_max": 0.55},
+  "studies": {"polyglot": 105, "discrete_repair": 60},
+  "polyglot_tracks": ["go", "javascript", "python"],
+  "polyglot_revision": "7e0611e77b54e2dea774cdc0aa00cf9f7ed6144f",
+  "model": {"name": "Qwen3.5-9B", "endpoint": null, "temperature": 0.7, "thinking": true, "timeout_s": 300}
+}

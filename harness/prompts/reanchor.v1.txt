@@ -1,0 +1,6 @@
+{task}
+
+This is a fresh prompt anchored to the original task. The following bounded ledger summarizes prior checks, oldest first:
+{history}
+
+Propose your next candidate. Return one JSON object, optionally in a JSON fence.

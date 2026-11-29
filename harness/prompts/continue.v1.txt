@@ -1,0 +1,6 @@
+{task}
+
+Prior evaluated or blocked attempts, oldest first:
+{history}
+
+Propose your next candidate. Return one JSON object, optionally in a JSON fence.

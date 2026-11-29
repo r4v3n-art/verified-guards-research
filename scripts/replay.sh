@@ -4,12 +4,26 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 python="${PYTHON:-python3}"
 
+if [[ "${1:-}" == --v2 ]]; then
+  shift
+  if [[ $# != 2 ]]; then
+    printf 'Usage: %s --v2 POLYGLOT_CHECKOUT NEW_OUTPUT_DIR\n' "$0" >&2
+    exit 2
+  fi
+  "$python" -E -B -m unittest discover -s tests/v2
+  "$python" -E -B -m harness.runner --calibrate --dry-run --snapshot "$1" --output "$2"
+  "$python" -E -B -m analysis.compute_stats "$2/steps.jsonl" --allow-dry-run \
+    --json "$2/stats.json" --markdown "$2/stats.md"
+  cat "$2/stats.md"
+  exit
+fi
+
 case "${1:-}" in
   ""|--circuit) ;;
-  *) printf 'Usage: %s [--circuit]\n' "$0" >&2; exit 2 ;;
+  *) printf 'Usage: %s [--circuit | --v2 POLYGLOT_CHECKOUT NEW_OUTPUT_DIR]\n' "$0" >&2; exit 2 ;;
 esac
 if [[ $# -gt 1 ]]; then
-  printf 'Usage: %s [--circuit]\n' "$0" >&2
+  printf 'Usage: %s [--circuit | --v2 POLYGLOT_CHECKOUT NEW_OUTPUT_DIR]\n' "$0" >&2
   exit 2
 fi
 
