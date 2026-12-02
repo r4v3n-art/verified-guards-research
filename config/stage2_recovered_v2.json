@@ -1,0 +1,1046 @@
+{
+  "calibration": {
+    "discrete_repair": 15,
+    "polyglot": 20,
+    "solve_max": 0.55,
+    "solve_min": 0.25
+  },
+  "calibration_adjustment": {
+    "criteria": {
+      "discrete_repair": "Minimum number of edits required (exact reference solver), then vertex count, then constraint count, then seeded task-ID hash.",
+      "polyglot": "Reference source UTF-8 bytes, then instruction UTF-8 bytes, then seeded task-ID hash. Preserve original language quotas."
+    },
+    "exact_selection_rule": {
+      "common": "Use the pinned eligible fixture pools. Exclude all original pilot task IDs in the corresponding suite. Sort ascending, lexicographically over the rank tuples below; no per-task solve or error labels are inputs. The tie key is harness.guards.digest([selection_seed, task_id]): SHA-256 of UTF-8 compact sorted-key JSON (ensure_ascii=True).",
+      "discrete_repair": {
+        "rank_key": "(len(t.reference()), len(t.baseline), len(t.needs) + len(t.forbidden), tie_key)",
+        "reference": "Exact minimum number of changed vertices, found by enumeration in ascending edit count. No model outcomes enter the rank.",
+        "take_first": 15
+      },
+      "polyglot": {
+        "order": "Interleave by rank: Go, JavaScript, Python in each round; skip an exhausted language.",
+        "rank_key": "(sum(len(source.encode(\"utf-8\")) for source in t.gold.values()), len(t.instructions.encode(\"utf-8\")), tie_key)",
+        "take_per_language": {
+          "go": 7,
+          "javascript": 7,
+          "python": 6
+        }
+      }
+    },
+    "excluded": "All original calibration tasks; no task-level solve or error labels consulted.",
+    "original_pilot": {
+      "arm": "soft_continue",
+      "dry_run": false,
+      "manifest_sha256": "2532fd41ae87909f8fc7cae14f7fa2d68c2232d903018e4acf7ce951a126aec7",
+      "results": {
+        "discrete_repair": {
+          "in_target_band": false,
+          "solves": 2,
+          "tasks": 15
+        },
+        "polyglot": {
+          "in_target_band": false,
+          "solves": 3,
+          "tasks": 20
+        }
+      },
+      "seed": 3107,
+      "summary_sha256": "bb05d9be46e2dec0c88a6c268c4f50f0275131966d0bd09e0d5e1730ef00cbf5",
+      "target_band_inclusive": [
+        0.25,
+        0.55
+      ],
+      "task_ids": {
+        "discrete_repair": [
+          "discrete-54",
+          "discrete-52",
+          "discrete-20",
+          "discrete-00",
+          "discrete-28",
+          "discrete-47",
+          "discrete-15",
+          "discrete-10",
+          "discrete-14",
+          "discrete-48",
+          "discrete-13",
+          "discrete-23",
+          "discrete-03",
+          "discrete-19",
+          "discrete-11"
+        ],
+        "polyglot": [
+          "go/book-store",
+          "javascript/scale-generator",
+          "python/simple-linked-list",
+          "go/react",
+          "javascript/alphametics",
+          "python/dominoes",
+          "go/word-search",
+          "javascript/food-chain",
+          "python/zipper",
+          "go/ledger",
+          "javascript/connect",
+          "python/bottle-song",
+          "go/zebra-puzzle",
+          "javascript/grade-school",
+          "python/connect",
+          "go/dominoes",
+          "javascript/binary",
+          "python/sgf-parsing",
+          "go/pig-latin",
+          "javascript/variable-length-quantity"
+        ]
+      }
+    }
+  },
+  "calibration_seed": 3107,
+  "calibration_task_ids": {
+    "discrete_repair": [
+      "discrete-55",
+      "discrete-40",
+      "discrete-30",
+      "discrete-36",
+      "discrete-42",
+      "discrete-57",
+      "discrete-12",
+      "discrete-58",
+      "discrete-33",
+      "discrete-43",
+      "discrete-04",
+      "discrete-59",
+      "discrete-49",
+      "discrete-45",
+      "discrete-25"
+    ],
+    "polyglot": [
+      "go/transpose",
+      "javascript/sum-of-multiples",
+      "python/transpose",
+      "go/octal",
+      "javascript/space-age",
+      "python/proverb",
+      "go/error-handling",
+      "javascript/pig-latin",
+      "python/pig-latin",
+      "go/trinary",
+      "javascript/transpose",
+      "python/book-store",
+      "go/crypto-square",
+      "javascript/killer-sudoku-helper",
+      "python/list-ops",
+      "go/sublist",
+      "javascript/triangle",
+      "python/variable-length-quantity",
+      "go/palindrome-products",
+      "javascript/simple-linked-list"
+    ]
+  },
+  "max_model_calls": 8,
+  "max_tokens": 4096,
+  "model": {
+    "endpoint": null,
+    "name": "default_model",
+    "snapshot_revision": "27cdb77d9381d508abfe5d4e06bcb95471e312ac",
+    "temperature": 0.7,
+    "thinking": true,
+    "timeout_s": 300
+  },
+  "polyglot_output_contract": {
+    "adjusted_fenced_pilot": {
+      "arm": "soft_continue",
+      "in_target_band": false,
+      "malformed_breakdown": {
+        "truncation_in_thinking": 13
+      },
+      "malformed_proposals": 13,
+      "manifest_sha256": "7b71a31bd2db74e309cc75e05f0822b7787909c6c9352f3bb31bb8dc9286c849",
+      "model_calls": 84,
+      "raw_receipt_sha256": "c75cbce606d3e7a5fc7c22aae35595eb04a18f0f6728e015a74a090a0f9fcf6b",
+      "seed": 3107,
+      "solves": 13,
+      "summary_sha256": "f26ed731eca622e95f0532017a797ba0bc294c927ec72c35836348e1b9fb74e5",
+      "trials": 20,
+      "verifier_reached_tasks": 20
+    },
+    "adjusted_pilot": {
+      "malformed_breakdown": {
+        "cap_in_reasoning_no_final": 45,
+        "cap_with_final_text": 1,
+        "invalid_json_at_normal_finish": 46,
+        "legacy_missing_files_wrapper": 14,
+        "legacy_path_content_wrapper": 21,
+        "other_paths_or_values": 3
+      },
+      "malformed_proposals": 130,
+      "manifest_sha256": "10333d5aff058bc414bb38ae6c74c8492d6a0ebcaf46bd9759c1e3e254e9093f",
+      "model_calls": 148,
+      "raw_receipt_sha256": "f364363d062b34f65df808f496292baa0b3026999edd03c02780edb43c3a08d9",
+      "solves": 3,
+      "summary_sha256": "1ce0430e06c51cc4e0c395e5a089d216dfcc402e804ebee5a8a5eeee66582692",
+      "tasks": 20
+    },
+    "continue_template": "harness/prompts/polyglot_continue.v2.txt",
+    "limits": "One editable path; last complete matching-language or generic fence outside reasoning; reject length-capped responses before grading.",
+    "original_slice_fenced_check": {
+      "arm": "soft_continue",
+      "gate_inclusive_solves": [
+        5,
+        11
+      ],
+      "in_target_band": true,
+      "malformed_breakdown": {
+        "truncation_in_final": 4,
+        "truncation_in_thinking": 22
+      },
+      "malformed_proposals": 26,
+      "manifest_sha256": "fbfa2b4d7c1c2b494097e7dc5cf3cafb96b3e6ed9c5974a1ea96e68e0fdb2d6d",
+      "model_calls": 135,
+      "raw_receipt_sha256": "973bb4b2ab233fe68f4f3c7cc535ebefe19a82f824781a6f5b5786592ccc7eb4",
+      "rule": "Reuse the original Polyglot task IDs; no calibration task enters the Polyglot study cohort. This check uses the fenced contract and no other track.",
+      "seed": 3107,
+      "solves": 5,
+      "source_commit": "4b6bd15",
+      "summary_sha256": "0447b39d525356a7a06a71a628560a47a6f83b0dc833e72ee0b16f8052464878",
+      "tasks": 20,
+      "trials": 20,
+      "verifier_reached_tasks": 20
+    },
+    "previous": "whole-file-json.v1",
+    "reanchor_template": "harness/prompts/polyglot_reanchor.v2.txt",
+    "recalibration": "Repeat only the same adjusted Polyglot task IDs, same seed, model and call/token budgets. The 82 untouched Polyglot tasks are unaffected. Do not pool pilot results.",
+    "version": "whole-file-fence.v2"
+  },
+  "polyglot_revision": "7e0611e77b54e2dea774cdc0aa00cf9f7ed6144f",
+  "polyglot_tracks": [
+    "go",
+    "javascript",
+    "python"
+  ],
+  "protocol": "paper2-v2-stage2-recovered.3",
+  "random_baseline": "Eight independent uniform draws with replacement over in-budget flip sets, including the empty set; first-pass stopping. Exact probability also reported.",
+  "reanchor_after_calls": 2,
+  "seeds": [
+    101,
+    202,
+    303
+  ],
+  "selection_seed": "verified-guards-v2-2026-11",
+  "stage2_preinference_amendment": {
+    "cohort_change": {
+      "discrete_repair": 60,
+      "frozen_polyglot": 81,
+      "original_polyglot": 82,
+      "replacements": 0,
+      "trials_total": 1692
+    },
+    "excluded_fixture": {
+      "excluded_before_inference": true,
+      "id": "go/counter",
+      "reason": "no automated grading tests",
+      "replaced": false
+    },
+    "go_toolchain": {
+      "platform": "linux/arm64",
+      "reason": "The dnd-character reference imports the standard-library slices package unavailable in the old Debian Go toolchain. A Go-only 32 MiB per-file limit lets the compiler emit its runtime archive. Timeout, network isolation, and grading tests are unchanged.",
+      "source": "golang:1.24.13-bookworm@sha256:1a6d4452c65dea36aac2e2d606b01b4a029ec90cc1ae53890540ce6173ea77ac",
+      "version": "1.24.13"
+    },
+    "reason": "Correct verifier preflight defects only. The original Stage 2 journal contained zero model calls.",
+    "reference_preflight": {
+      "discrete_repair": "60/60",
+      "polyglot": "81/81",
+      "receipt_sha256": "9da8ec28bfc4ff230a4f29f254f55162ddd4bc4ba048fe8f572aed49e9994bea"
+    },
+    "restored_fixture": {
+      "changed_tests": false,
+      "files": [
+        "data/iliad.txt",
+        "data/midsummer-night.txt",
+        "data/paradise-lost.txt"
+      ],
+      "id": "javascript/grep",
+      "source_revision": "7e0611e77b54e2dea774cdc0aa00cf9f7ed6144f"
+    }
+  },
+  "stage2_recovery": {
+    "decision": "The lost temporary runner was reconstructed and refrozen before any study output existed. No cohort, fixture, budget, model snapshot, seed, arm, discrete verifier, or Docker image was changed.",
+    "offline_pilot_exact_signature_and_repeat_parity": {
+      "pilot-3-polyglot": 84,
+      "pilot-4-original-polyglot": 135
+    },
+    "previous_attempt": {
+      "completed_trials": 0,
+      "requests_submitted": 1,
+      "saved_responses": 0,
+      "status": "aborted; journal and original launch retained unchanged"
+    },
+    "previous_commit": "f2badfa15165c805ac94c434c556015c34b20dfa",
+    "previous_prompt_sha256": "100779507ac8e68cc0f43a71e42db61fb47b006287cc06f4618745a8d7d57a18",
+    "prompt_note": "Polyglot fenced templates reconstructed, not claimed byte-identical. Existing Discrete Repair templates unchanged from recovery base.",
+    "public_recovery_base": "cd69063f86b439af9781d14f8385f810d2617db3",
+    "python_version": "3.14.8",
+    "recovered_prompt_sha256": "0e8718accbc26fcb1b6f758dc5c0e63533576e39601abea235604cbfe8643779",
+    "reference_receipt_sha256": "b5f27f85adc0def113df65f11ea94e74a10976e1f5666029ea757d5557447376"
+  },
+  "stage2_verifier_image": "sha256:224373f4baa5e8cfaa3fecd6d9419e13a38874f6207294a27292657133bd7f11",
+  "studies": {
+    "discrete_repair": 60,
+    "polyglot": 81
+  },
+  "study_arms": [
+    "soft_continue",
+    "guarded_continue",
+    "soft_reanchor",
+    "guarded_reanchor"
+  ],
+  "study_calibration_note": "All Polyglot tasks are untouched. Thirty of sixty Discrete Repair instances appeared in calibration; report an untouched-only sensitivity analysis. Pilot trials are never pooled into Stage 2.",
+  "study_discrete_pilot_exposed_ids": [
+    "discrete-00",
+    "discrete-03",
+    "discrete-04",
+    "discrete-10",
+    "discrete-11",
+    "discrete-12",
+    "discrete-13",
+    "discrete-14",
+    "discrete-15",
+    "discrete-19",
+    "discrete-20",
+    "discrete-23",
+    "discrete-25",
+    "discrete-28",
+    "discrete-30",
+    "discrete-33",
+    "discrete-36",
+    "discrete-40",
+    "discrete-42",
+    "discrete-43",
+    "discrete-45",
+    "discrete-47",
+    "discrete-48",
+    "discrete-49",
+    "discrete-52",
+    "discrete-54",
+    "discrete-55",
+    "discrete-57",
+    "discrete-58",
+    "discrete-59"
+  ],
+  "study_fixture_fingerprints": {
+    "discrete_repair": [
+      {
+        "id": "discrete-54",
+        "sha256": "39f017c8f97717d06f036043ef386be3423bafb316060547e6e7a937ee104874"
+      },
+      {
+        "id": "discrete-52",
+        "sha256": "073201c5f7e5b850490794984eb6d8e91c35edae167b0dbb585c31f15755819a"
+      },
+      {
+        "id": "discrete-20",
+        "sha256": "d3949d03da12d0ad6066759f5e86e71007fa4f0f02cec0b07601b001fa97c7c2"
+      },
+      {
+        "id": "discrete-00",
+        "sha256": "c94f31c8bfc233141782b4979a8fd46fc5fdf6cc1a062f9929a5750b4de13a2c"
+      },
+      {
+        "id": "discrete-28",
+        "sha256": "4811aca1c54f459544e7fcc8d3696c11ee1824661a9de885a9b38c18c27ac396"
+      },
+      {
+        "id": "discrete-47",
+        "sha256": "c89465667a3be96ee3a1946fd7604c5e1b09c31b781893e3adff5452e7276229"
+      },
+      {
+        "id": "discrete-15",
+        "sha256": "4225ad001c02a264db4d74fdd605fdd30e824dbf3303eeb37529d0416fba033c"
+      },
+      {
+        "id": "discrete-10",
+        "sha256": "fb9c6ba7f5d66d67705414bcf2b926c03bd635b824eb7d425b6d051ae1a5f156"
+      },
+      {
+        "id": "discrete-14",
+        "sha256": "e6877dfe879ad77b31c3a033db65fd192f144c02cbdbe13d4bf4cdc39cbf1949"
+      },
+      {
+        "id": "discrete-48",
+        "sha256": "b1702cb1aa94d94ca3ca6d14fd0959c40c9441b951a1e08ff77517d83a47f1d3"
+      },
+      {
+        "id": "discrete-13",
+        "sha256": "56c125a7efe4a453838e38c2ba95c8492b639189b714556947250b3cb97b36da"
+      },
+      {
+        "id": "discrete-23",
+        "sha256": "29eabf3a63f580568ee4dd89e8802bb64f8131941e744b3122de920c1c7c27bb"
+      },
+      {
+        "id": "discrete-03",
+        "sha256": "152a792093c9383cc70ef24fcd41221310dceee06b511d34703cb29643385231"
+      },
+      {
+        "id": "discrete-19",
+        "sha256": "ba5c03ffb5b34586d5b0d37616df9f311d1badf4e3124e5bcbcf961b0829697c"
+      },
+      {
+        "id": "discrete-11",
+        "sha256": "ade28c390f6bdb31a23d81e4bab7eb1a385a72281b676247e1294c240bf22a1f"
+      },
+      {
+        "id": "discrete-39",
+        "sha256": "f5006eaa4f37dbf6585c72b3580538cc990fcff782a499d4a86244d5a78f482b"
+      },
+      {
+        "id": "discrete-04",
+        "sha256": "dd374b2296d6cee4f2e350f952027204b2c4b23c9513ed10def6f6703de52d01"
+      },
+      {
+        "id": "discrete-08",
+        "sha256": "5a585afb26d59031038086aeb5f12a6d41af1e7133740357fa7f0adac4a9afef"
+      },
+      {
+        "id": "discrete-36",
+        "sha256": "1951220cc1ece044041c9e028a3e043fe24a531f70cd535aeace217cdb1c4ea0"
+      },
+      {
+        "id": "discrete-01",
+        "sha256": "c17edb2134ce233066528e85b04c61482f13ce37f12f474f36cf6d1e9eae7445"
+      },
+      {
+        "id": "discrete-29",
+        "sha256": "3b4113deb04fd9501b8040c4f9d44cd54075ccb39563222af01ce6c08c18006c"
+      },
+      {
+        "id": "discrete-24",
+        "sha256": "2cf1c119329d15adbb09521bf90d0bbd99b257ed613f5e94bb184f1225fe39ed"
+      },
+      {
+        "id": "discrete-58",
+        "sha256": "65670c269bcc222f5abe70dc2754f96b72b3836b448ce0187e90ad43c2b3f07a"
+      },
+      {
+        "id": "discrete-56",
+        "sha256": "72cc77fff49ee9c88ce83229f18dc162e3bf47c419c5a57103386a3e7a997add"
+      },
+      {
+        "id": "discrete-45",
+        "sha256": "66c4e28422597646a1731c12a6dae6940c861412a4198aed064f762284302381"
+      },
+      {
+        "id": "discrete-37",
+        "sha256": "1e4587972957c9a2f09710d8fc7fb36f101aa791a76874116d38fc7417867eea"
+      },
+      {
+        "id": "discrete-35",
+        "sha256": "59bdf679d60d1cff017d2d924a6ceb02d3559e0ffb4c44008665185f5d2b0e36"
+      },
+      {
+        "id": "discrete-33",
+        "sha256": "568e32078015129d9e78377a95495d9808994b59ea77afd7872df763f0901a67"
+      },
+      {
+        "id": "discrete-46",
+        "sha256": "7b5465907c62b8c2d88c54e4dea2fd6d05c188cd8368e0eda75d431c910ba93f"
+      },
+      {
+        "id": "discrete-44",
+        "sha256": "ab3f1054329f4f3a7c2e28cf3c4ebbfa66f386ca120573e5746ac5ecd1dde8de"
+      },
+      {
+        "id": "discrete-42",
+        "sha256": "af0a84e3965be02a7f8a5c4450b351912a2680dfdfb36dc0329415082961df34"
+      },
+      {
+        "id": "discrete-55",
+        "sha256": "789c594e0cc45f9d0be4632736febc2eea42c0a92f0bd969ab97710b357c2691"
+      },
+      {
+        "id": "discrete-02",
+        "sha256": "e1320ed2755e42767aa81a299b3244fef2d87848e1b1302fea678413d0ef1b03"
+      },
+      {
+        "id": "discrete-57",
+        "sha256": "6fd51b7b97ef7d734af7855ed951ad9a7aeb230d459062094e24f22d1cf558a9"
+      },
+      {
+        "id": "discrete-40",
+        "sha256": "a2eddb6892388bc6300b80b2bd82341e765b22d3bdc51a1d9128aad8ec5b3a1a"
+      },
+      {
+        "id": "discrete-17",
+        "sha256": "16076a2cf76dccbcea21c5b4541d0287c6490a903101b1e68e3456b37bf0b6d0"
+      },
+      {
+        "id": "discrete-51",
+        "sha256": "d6b5b176b1d5e7bb67043c70768ec4db02285333e60220db46e5aa7ab09be7ca"
+      },
+      {
+        "id": "discrete-07",
+        "sha256": "b0a28aa7bf3715fa787c4c5560ff2fdcb74fb41ff8afc229260a2b6b847465da"
+      },
+      {
+        "id": "discrete-53",
+        "sha256": "3ee858d3a0b9972c4de9a1ae0cbeb98dac74f666dbf3ebe79700b7333672d816"
+      },
+      {
+        "id": "discrete-06",
+        "sha256": "56cb939c687561676639d24d7c53ba06d92ceda99a72398fa9e369c30b39913d"
+      },
+      {
+        "id": "discrete-31",
+        "sha256": "89072b5e0674a1afc3dd2e68e16280f794ccd4429724884b4a5e10c18464b598"
+      },
+      {
+        "id": "discrete-59",
+        "sha256": "6ff094588a8a122d8a3e3dc0e5c32f5e772136f9f497c364c2188430251b0876"
+      },
+      {
+        "id": "discrete-09",
+        "sha256": "535f5bae3df45ed7fa8df66a45917fc05ae76e5e1ab0a335930d5a74cdc1a692"
+      },
+      {
+        "id": "discrete-25",
+        "sha256": "e701bc2be3b3c4d0bc47e6b78904600f727da13eb166f858f94a0f76f90539e7"
+      },
+      {
+        "id": "discrete-41",
+        "sha256": "7ab0730280961c89b6d96aba56081c2d133407c61d8d2b368d7bbdf452197af0"
+      },
+      {
+        "id": "discrete-18",
+        "sha256": "7a88082f5a71fe704fffa253a2ca8bc5535d9e75115b1e6ad6dafd29457dc707"
+      },
+      {
+        "id": "discrete-22",
+        "sha256": "9d10acda9ed90532e66efdfa19ef804dec95b97866a3d4a106bd41684b100427"
+      },
+      {
+        "id": "discrete-38",
+        "sha256": "c3aaa5e6c3d5a7ec9386e01ff5bcd055c8117f360a608d10b69ff022007a71d1"
+      },
+      {
+        "id": "discrete-12",
+        "sha256": "fccda26cdff1414105c1180b84935c39c2167885ad80a08e9143b6fd255cddde"
+      },
+      {
+        "id": "discrete-34",
+        "sha256": "2e7526cdf0bea7c62b59794f18bd02e82d8b2ec66881fb186cbe7f5ef4276672"
+      },
+      {
+        "id": "discrete-26",
+        "sha256": "a1b29c6c7668adb1c203901d026e5a5b1d90f533e1f5b346f15512211ef18234"
+      },
+      {
+        "id": "discrete-27",
+        "sha256": "482a0c7d6cefe7be1d30d434eb00295a35e99788326f05c3e8f0b81e6d21cc36"
+      },
+      {
+        "id": "discrete-49",
+        "sha256": "b9872f31a9a4e8df87ec2cd05e4dbdd343741f132c62faeab4ddc63bf7977c70"
+      },
+      {
+        "id": "discrete-05",
+        "sha256": "f2175c044589dd67128ff5e00258e1f92e4cc313298f695fd82f28f569a6627f"
+      },
+      {
+        "id": "discrete-21",
+        "sha256": "52f07db0a5cf3c1f791250ccee8911afbe1963ac11399442ac6fdf591ec0d23c"
+      },
+      {
+        "id": "discrete-16",
+        "sha256": "a880cd95aae1a5dade2f9ee3ab1352373d2c8e5b7ed5962964e596ea418924e2"
+      },
+      {
+        "id": "discrete-50",
+        "sha256": "e933fb13326a72dae56ee7cd746b233e7bd82ea788ab34df54fb2e350ef274e9"
+      },
+      {
+        "id": "discrete-30",
+        "sha256": "db58ca740a1dc0b6e2f957b5aa2fce887855874368fa9479c37415228b6bc830"
+      },
+      {
+        "id": "discrete-43",
+        "sha256": "79bd60fe7dcb1ba105a8927a0870e03eaf6092d48d10ce679a53ed12d400a47d"
+      },
+      {
+        "id": "discrete-32",
+        "sha256": "a3d06181303ece3194bcc071e86b455ae7ccc4cb03d5f26f7ad1000d98c2a621"
+      }
+    ],
+    "polyglot": [
+      {
+        "id": "python/tree-building",
+        "sha256": "ab50d322b04b05c59c0bbf37375ad883e06cc160eb820b7e64481e0490150e5c"
+      },
+      {
+        "id": "go/simple-linked-list",
+        "sha256": "51657bdfcc4aa00165eab6496ad2d31b8695bd07682fd5e0d8a91621791b7b4d"
+      },
+      {
+        "id": "python/pov",
+        "sha256": "454d860936f110f4d8a00565c130c69b621dfdc66fdb6b302dfefdc982a0833e"
+      },
+      {
+        "id": "javascript/grep",
+        "sha256": "e1d7597b9649973b31b45d11b043bc4a5a74eb3bbd56dd264f3b8fbad1550619"
+      },
+      {
+        "id": "python/dot-dsl",
+        "sha256": "60cc8faf9a73f0351b9ee208ee19e3b3ec32b4d5ad3b5f3e9c9a5fdc1803370b"
+      },
+      {
+        "id": "python/grade-school",
+        "sha256": "ad65223dd6a57cb0126f556dd1c62b8733998617ccdb61251d6e83af133d41df"
+      },
+      {
+        "id": "go/scale-generator",
+        "sha256": "871fe6a49cfecfaa5a190789aa0dd66118307429129f268243a19fe19bed8a04"
+      },
+      {
+        "id": "javascript/ocr-numbers",
+        "sha256": "7da082b2f5994df820e3f599741740b4a8a114c35875ddae311f2e5a95b670e9"
+      },
+      {
+        "id": "python/hangman",
+        "sha256": "2f61747d79334ef7706c56b451eabbaea671b830fca01a5d3ed59e5ca45d1012"
+      },
+      {
+        "id": "go/dnd-character",
+        "sha256": "c778aebde57c109897482c51af93af80b75013c183ed82fa631354d8e7b42896"
+      },
+      {
+        "id": "javascript/rational-numbers",
+        "sha256": "1ee8f4950400dbb00cede2f84f0134d7d8197def1f1ba3f75ea58a4a523f8fa8"
+      },
+      {
+        "id": "python/wordy",
+        "sha256": "4d41639b11d6f84e6abbb0695d1696e5dad42bbb4b33357ae89fb1fe58854bb3"
+      },
+      {
+        "id": "go/wordy",
+        "sha256": "c2a7456027dbfc855ad842c08813af25cfc29c4db61c3dac382cf66c5cb4ca40"
+      },
+      {
+        "id": "javascript/twelve-days",
+        "sha256": "661349316a2e65e5cefa42ac1706d1d097cfe719b334d2d7d7b1d977c0a57ea7"
+      },
+      {
+        "id": "python/paasio",
+        "sha256": "cdd881fa191216c186711775da14564e3559f14cdf37f31b62b9d3309b59687f"
+      },
+      {
+        "id": "go/poker",
+        "sha256": "356a7b1b27bb0ab3d62bbdbff8273fc9a6a07caf7494e102438c0f20700acf39"
+      },
+      {
+        "id": "javascript/bottle-song",
+        "sha256": "c42597b93840b9b40df06e045d547ef26af9e3df8ead39a94800ba4f05bcf0f1"
+      },
+      {
+        "id": "go/robot-simulator",
+        "sha256": "1dccc38de1285d988e87cdb66c552d8a1f259ca48f5d3674ac03e20debd5b5a6"
+      },
+      {
+        "id": "javascript/rest-api",
+        "sha256": "76cf3ad360994c86ab86072ea99317a77f265077f9683dd89c9610970c5f0841"
+      },
+      {
+        "id": "python/rest-api",
+        "sha256": "ba34b7c21008ac349a0f7f87aad19989496d84055a13c75f594a07638fa3c030"
+      },
+      {
+        "id": "javascript/list-ops",
+        "sha256": "30577f48e8fe8f277cc1a9fe6225a0b8d539d5aca169ab0edde29b3260cab361"
+      },
+      {
+        "id": "python/robot-name",
+        "sha256": "9e654deecf49e1c62dc1effe059368ef1067079b7d343b7e66571e6807a35010"
+      },
+      {
+        "id": "go/bottle-song",
+        "sha256": "8420c4961ff8bc1bf2d5b13ac8065cba638382101328a95d32cf5e7614cc6e51"
+      },
+      {
+        "id": "javascript/state-of-tic-tac-toe",
+        "sha256": "7db81b8094f25ff240b3c2d278aad9c366d34d2d77fb8acdcc9b42f00716c74b"
+      },
+      {
+        "id": "python/go-counting",
+        "sha256": "67c0f20cd12064f2857c71535716e7193e7ecb0836aa8a698f04a43a6bdaf49d"
+      },
+      {
+        "id": "javascript/parallel-letter-frequency",
+        "sha256": "d43da159370409869070cc61bc82724deac1219d9ae8b2c5a05ab11e6deaf0af"
+      },
+      {
+        "id": "python/food-chain",
+        "sha256": "090dfa9ca35f9bc0bfc66278c89b8b384da4efbcf8a68f5d1a1893e3fa44d632"
+      },
+      {
+        "id": "go/hexadecimal",
+        "sha256": "1dda12c25169497fc38d43f6f7966911cce92e10514a83ed45e88b715518266d"
+      },
+      {
+        "id": "javascript/zipper",
+        "sha256": "524a209ba20b5fb7f1f6ce7ee42fb1a1130eff00c839272a69289f36ddc108ae"
+      },
+      {
+        "id": "go/alphametics",
+        "sha256": "654d7ddb95f5eeec33f753c437a06707fbe6608d1a4b448d2ec74b36adaacc2b"
+      },
+      {
+        "id": "javascript/forth",
+        "sha256": "eb56cd6dce1affab8a21a58a220f73ad0d00c43a4e7c613c56e7827a14a194fe"
+      },
+      {
+        "id": "go/protein-translation",
+        "sha256": "1b5aa246bb59832667587a07502561ebb85a1803dfee9785118a095a561a3f5a"
+      },
+      {
+        "id": "python/poker",
+        "sha256": "99f6f1e8659c6252b1db0a578934238f2019898a651c71fe421a5c63eff81f4e"
+      },
+      {
+        "id": "go/forth",
+        "sha256": "77073c8a4da053c0021fa014653b4b39c7f6a21aa919005aa722acc2b97106b4"
+      },
+      {
+        "id": "javascript/ledger",
+        "sha256": "c26a1de0a59e96a5957f156b304de978a23b9b2518cc436474cec590d53dc84e"
+      },
+      {
+        "id": "javascript/queen-attack",
+        "sha256": "de082de6b64ed3fa3c779b15c322abfc735ce6891f50ecf9f71dc65ba71aa873"
+      },
+      {
+        "id": "javascript/wordy",
+        "sha256": "89f4d0cb31ec14b182c28a7dc8ea462092e1851f2965a99163f8aad649468178"
+      },
+      {
+        "id": "python/forth",
+        "sha256": "e0373627f006b81e188193ef8ace506b84d2cb05c960ea27567d2d465247e824"
+      },
+      {
+        "id": "go/say",
+        "sha256": "72bc43d06f8e4c8163af3a809f7fb523469c841ba3a77b58e6546f9c45b129ed"
+      },
+      {
+        "id": "javascript/poker",
+        "sha256": "bbc050193e96e9b2491907254d83ccf6a607ce8eb5baf40bb1dc54ba4aad4a0c"
+      },
+      {
+        "id": "python/zebra-puzzle",
+        "sha256": "ed728c05f7588a2954194d550a2933a1e2ca60aefc1ee2fe7844cfb8d754c077"
+      },
+      {
+        "id": "go/pov",
+        "sha256": "8bee9a35ffdf309cc0df1699576db800eccfd9b69c165a991d330500b0172c45"
+      },
+      {
+        "id": "javascript/book-store",
+        "sha256": "8f7f8c74cb3ffa7532dac9875f92b295e8c0e9d746f9686c45c4398a6886e173"
+      },
+      {
+        "id": "python/bowling",
+        "sha256": "2c497e534ea7a5034d3b67fe4c033d44a1071a8227a06a0cdf61de3ea014b3fb"
+      },
+      {
+        "id": "go/kindergarten-garden",
+        "sha256": "e0b1a7882a56c24a4171c52bba502566393a99c30c567d68719af755045c82d2"
+      },
+      {
+        "id": "javascript/promises",
+        "sha256": "955ea4e1e18f716cc37590ff64140911f8fa088030f4836094154e7a3a7feabd"
+      },
+      {
+        "id": "python/two-bucket",
+        "sha256": "c48834090bec627947dae81c31ede59947264a6cec6153e060fe0e05d32b86ef"
+      },
+      {
+        "id": "go/paasio",
+        "sha256": "e13bd909d584858fa33534ecaa6f3f841873ceb0f3ab20fa4e7298c034f35b17"
+      },
+      {
+        "id": "javascript/phone-number",
+        "sha256": "293a3f47600c81c18d571dfe9a2cb123ae021474a6956f7253fd2c2af058a4c9"
+      },
+      {
+        "id": "python/beer-song",
+        "sha256": "a5dbcf2f5a957aadc8a40216daeadb1ab26c985ab58c7e5336ccd93e5a7c878e"
+      },
+      {
+        "id": "go/food-chain",
+        "sha256": "3b8feb5561895c045695ef4ec8a39ee39ed41e1ad5c6074a880523c3de6c323a"
+      },
+      {
+        "id": "javascript/go-counting",
+        "sha256": "808a113325791a796e003a3d4e37c34486b9b4eb6921c18c4ac046feec497df1"
+      },
+      {
+        "id": "python/grep",
+        "sha256": "906afc62e0634cfb118a942309137e92bead07a32c7c771506a4ea7889ed43f8"
+      },
+      {
+        "id": "go/variable-length-quantity",
+        "sha256": "f446446bb9c67e052977c745afb2685134c6929a7900d621636ccf0637058f5b"
+      },
+      {
+        "id": "javascript/complex-numbers",
+        "sha256": "e06d43cb5b869351d58c183d0ccbdb1ad06ed2343a9ca1a595866b5843eae91d"
+      },
+      {
+        "id": "javascript/tournament",
+        "sha256": "dcc7cd0246521e3132af50bb0d60f3950971d5520ffccedf5aa3512823fbe387"
+      },
+      {
+        "id": "python/affine-cipher",
+        "sha256": "d71ec25eb047becef9fa818cabc7526977ba6545b60f419fa1a8bde1ea8197f3"
+      },
+      {
+        "id": "go/two-bucket",
+        "sha256": "bc1cf111159cb1493ae174e182af03c14b3e21e506bf1f74e5d42d1de9fa317e"
+      },
+      {
+        "id": "javascript/resistor-color-trio",
+        "sha256": "fca209df035b9a9fcf9e1142cef4701f6067f27b97a9d2d8c3b78e171a7cacdb"
+      },
+      {
+        "id": "python/scale-generator",
+        "sha256": "1f611039eee31d9aeb77f1daff0df7b42dbb99a36b453ef9af49d4c247afbd14"
+      },
+      {
+        "id": "go/matrix",
+        "sha256": "367e8469928659491ccb04aabad185292f19a054fb0ac430a60ae28dc70183a4"
+      },
+      {
+        "id": "python/phone-number",
+        "sha256": "7b6f4fa4d42105da67a256f0a28a3e06827d7e9d50c4ebcd2a871873c490f77e"
+      },
+      {
+        "id": "go/bowling",
+        "sha256": "710920f7a638844d6ca0d16deec25c526b23c41bb83a74cb7531c308d3d5dba0"
+      },
+      {
+        "id": "javascript/affine-cipher",
+        "sha256": "478ea249db229a952f3db031a0ace176996e468dac9ea9987d48f589ee2e3663"
+      },
+      {
+        "id": "python/react",
+        "sha256": "f04cafdd03e6658aba7d6d401cbd524a0c5d4707ad51f562e8f4d58d68c2d2f1"
+      },
+      {
+        "id": "javascript/two-bucket",
+        "sha256": "20fe29f6fbd8c1444e23f1b47708da07f46d2bfc39b0c57a65c242a48e1778c5"
+      },
+      {
+        "id": "go/markdown",
+        "sha256": "2fc1204950af5f5f920a846726aceac076657e1c7a7da7f29300c1ca90f99b7b"
+      },
+      {
+        "id": "javascript/house",
+        "sha256": "abee3844724316266c37a8ed6d7d0dbc4becc79a31d44181b6346d32aac890c7"
+      },
+      {
+        "id": "go/beer-song",
+        "sha256": "afa4fa99ff42853f46c929785686dca7d6f5f2b8e40b9d96a67e69817909e51a"
+      },
+      {
+        "id": "javascript/word-search",
+        "sha256": "05438103bc2d0233de3cfff0f3c9637f410d61793a7b2ae37408a1b6bec95cf8"
+      },
+      {
+        "id": "go/tree-building",
+        "sha256": "483f9e6ada5a2496c727e71cc51341442f0f247d5c0efa44da78bc3b05c4e85c"
+      },
+      {
+        "id": "javascript/beer-song",
+        "sha256": "8eb547003fdb295f4af745997781fd450da01b70fd4299ecba6daf57549b1f24"
+      },
+      {
+        "id": "go/connect",
+        "sha256": "56fe31bf87f3cae142817bf45c9cb4e669a03c43f64c326f644b02ae59b46e34"
+      },
+      {
+        "id": "javascript/robot-name",
+        "sha256": "3bdc131c9feaac13eb52837a61977253531f83489d7b20a4ee342e92df4fcf55"
+      },
+      {
+        "id": "javascript/say",
+        "sha256": "18d63ccd9f26ff66c6e53fb850283c36c47d543db9cd4b3baa70e4ef4c8ade4d"
+      },
+      {
+        "id": "javascript/meetup",
+        "sha256": "4ce5b9e83a0facbf501c6d679b31e949c749f81490d8ddf8f9f7496d23b6b0f1"
+      },
+      {
+        "id": "javascript/bowling",
+        "sha256": "4fa8bc69f80d821d9f615ebcda2492d71c77d875c567a885cb5fa04cf24acc4a"
+      },
+      {
+        "id": "javascript/react",
+        "sha256": "1b1dc7f7a5e075fa2e1c0140d19ecf6178d7d171a87e52e0105b868ad4f1b9ab"
+      },
+      {
+        "id": "javascript/rectangles",
+        "sha256": "987a5d3deab854982313b605b9285a516a0437bb4c99da3659f643292a6f31a4"
+      },
+      {
+        "id": "javascript/zebra-puzzle",
+        "sha256": "cdba8336ba45f59d01bd54b339419d044be8e2802408734aee72ffdc6f63a393"
+      },
+      {
+        "id": "javascript/palindrome-products",
+        "sha256": "abd36283f3d7211a3e9f1dac950426b6004c059b39ea2676d2ec1434806bf869"
+      }
+    ]
+  },
+  "study_task_ids": {
+    "discrete_repair": [
+      "discrete-54",
+      "discrete-52",
+      "discrete-20",
+      "discrete-00",
+      "discrete-28",
+      "discrete-47",
+      "discrete-15",
+      "discrete-10",
+      "discrete-14",
+      "discrete-48",
+      "discrete-13",
+      "discrete-23",
+      "discrete-03",
+      "discrete-19",
+      "discrete-11",
+      "discrete-39",
+      "discrete-04",
+      "discrete-08",
+      "discrete-36",
+      "discrete-01",
+      "discrete-29",
+      "discrete-24",
+      "discrete-58",
+      "discrete-56",
+      "discrete-45",
+      "discrete-37",
+      "discrete-35",
+      "discrete-33",
+      "discrete-46",
+      "discrete-44",
+      "discrete-42",
+      "discrete-55",
+      "discrete-02",
+      "discrete-57",
+      "discrete-40",
+      "discrete-17",
+      "discrete-51",
+      "discrete-07",
+      "discrete-53",
+      "discrete-06",
+      "discrete-31",
+      "discrete-59",
+      "discrete-09",
+      "discrete-25",
+      "discrete-41",
+      "discrete-18",
+      "discrete-22",
+      "discrete-38",
+      "discrete-12",
+      "discrete-34",
+      "discrete-26",
+      "discrete-27",
+      "discrete-49",
+      "discrete-05",
+      "discrete-21",
+      "discrete-16",
+      "discrete-50",
+      "discrete-30",
+      "discrete-43",
+      "discrete-32"
+    ],
+    "polyglot": [
+      "python/tree-building",
+      "go/simple-linked-list",
+      "python/pov",
+      "javascript/grep",
+      "python/dot-dsl",
+      "python/grade-school",
+      "go/scale-generator",
+      "javascript/ocr-numbers",
+      "python/hangman",
+      "go/dnd-character",
+      "javascript/rational-numbers",
+      "python/wordy",
+      "go/wordy",
+      "javascript/twelve-days",
+      "python/paasio",
+      "go/poker",
+      "javascript/bottle-song",
+      "go/robot-simulator",
+      "javascript/rest-api",
+      "python/rest-api",
+      "javascript/list-ops",
+      "python/robot-name",
+      "go/bottle-song",
+      "javascript/state-of-tic-tac-toe",
+      "python/go-counting",
+      "javascript/parallel-letter-frequency",
+      "python/food-chain",
+      "go/hexadecimal",
+      "javascript/zipper",
+      "go/alphametics",
+      "javascript/forth",
+      "go/protein-translation",
+      "python/poker",
+      "go/forth",
+      "javascript/ledger",
+      "javascript/queen-attack",
+      "javascript/wordy",
+      "python/forth",
+      "go/say",
+      "javascript/poker",
+      "python/zebra-puzzle",
+      "go/pov",
+      "javascript/book-store",
+      "python/bowling",
+      "go/kindergarten-garden",
+      "javascript/promises",
+      "python/two-bucket",
+      "go/paasio",
+      "javascript/phone-number",
+      "python/beer-song",
+      "go/food-chain",
+      "javascript/go-counting",
+      "python/grep",
+      "go/variable-length-quantity",
+      "javascript/complex-numbers",
+      "javascript/tournament",
+      "python/affine-cipher",
+      "go/two-bucket",
+      "javascript/resistor-color-trio",
+      "python/scale-generator",
+      "go/matrix",
+      "python/phone-number",
+      "go/bowling",
+      "javascript/affine-cipher",
+      "python/react",
+      "javascript/two-bucket",
+      "go/markdown",
+      "javascript/house",
+      "go/beer-song",
+      "javascript/word-search",
+      "go/tree-building",
+      "javascript/beer-song",
+      "go/connect",
+      "javascript/robot-name",
+      "javascript/say",
+      "javascript/meetup",
+      "javascript/bowling",
+      "javascript/react",
+      "javascript/rectangles",
+      "javascript/zebra-puzzle",
+      "javascript/palindrome-products"
+    ]
+  }
+}

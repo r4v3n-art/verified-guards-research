@@ -2,6 +2,7 @@
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 import json
+import hashlib
 import os
 from pathlib import Path
 import stat
@@ -10,6 +11,7 @@ import urllib.error
 import urllib.request
 from urllib.parse import urlsplit
 
+from harness.journal import Journal, exclusive
 from harness.guards import FailureRegistry, digest, parse_json, stable_json
 from harness.verifiers import discrete_repair, polyglot
 
@@ -27,8 +29,10 @@ def rank_tasks(tasks, seed):
             for key in sorted(groups) if i<len(groups[key])]
 
 def load_prompts():
-    return {k:(ROOT/f"harness/prompts/{k}.v1.txt").read_text()
-            for k in ("system","continue","reanchor")}
+    return {k:(ROOT/"harness/prompts"/filename).read_text() for k,filename in {
+        "system":"system.v1.txt","continue":"continue.v1.txt","reanchor":"reanchor.v1.txt",
+        "polyglot_continue":"polyglot_continue.v2.txt","polyglot_reanchor":"polyglot_reanchor.v2.txt",
+    }.items()}
 
 def messages_for(task, history, arm, config, prompts):
     reset=config["reanchor_after_calls"]
@@ -39,7 +43,8 @@ def messages_for(task, history, arm, config, prompts):
         h={"pre_reset":ledger,"since_reset":history[reset:]}
     else:
         h=history
-    text=prompts["reanchor" if anchor else "continue"].format(task=task.prompt(), history=stable_json(h))
+    template=("polyglot_" if task.suite == "polyglot" else "")+("reanchor" if anchor else "continue")
+    text=prompts[template].format(task=task.prompt(), history=stable_json(h))
     return [{"role":"system","content":prompts["system"]},{"role":"user","content":text}]
 
 class RefuseRedirect(urllib.request.HTTPRedirectHandler):
@@ -83,13 +88,24 @@ class API:
         raw=reply if not reasoning else "<think>"+reasoning+"</think>\n"+reply
         return reply,raw,usage["prompt_tokens"],usage["completion_tokens"],choice.get("finish_reason")
 
-def run_trial(task, arm, seed, config, prompts, generate, log, *, dry=False):
+def run_trial(task, arm, seed, config, prompts, generate, log, *, dry=False, prior=None):
     if arm not in ARMS or config["max_model_calls"]!=8:
         raise ValueError("unexpected arm or model-call budget")
     history=[]
     registry=FailureRegistry()
     start=time.perf_counter()
+    previous_ms=0.0
     for step in range(1,9):
+        saved=prior(step) if prior else None
+        if saved:
+            if saved["trial_complete"]:
+                return bool(saved["verifier_passed"])
+            entry=saved["history_entry"]
+            if saved["certified_failure"]:
+                registry.reject(saved["proposal_hash"])
+            history.append(entry)
+            previous_ms=saved["trial_elapsed_ms"]
+            continue
         t0=time.perf_counter()
         row=dict(task_id=task.task_id,suite=task.suite,arm=arm,seed=seed,step=step,
                  prompt_tokens=None,completion_tokens=None,proposal_hash=None,is_repeat=False,
@@ -102,12 +118,18 @@ def run_trial(task, arm, seed, config, prompts, generate, log, *, dry=False):
             try:
                 if stop=="length":
                     raise ValueError("completion token cap")
-                candidate=task.parse(parse_json(reply))
+                obj=reply if task.suite=="polyglot" and not dry else parse_json(reply)
+                candidate=task.parse(obj)
             except (ValueError,TypeError,RecursionError):
                 candidate=None
             if candidate is None:
                 row["disposition"]="malformed"
-                feedback="Output must match the task’s JSON schema. Do not include prose."
+                if stop=="length":
+                    row["malformed_reason"]="truncation_in_thinking" if not reply.strip() or ("<think>" in reply and "</think>" not in reply) else "truncation_in_final"
+                else:
+                    row["malformed_reason"]="invalid_fence" if task.suite=="polyglot" else "invalid_json"
+                feedback=("Return one complete fenced replacement file." if task.suite=="polyglot"
+                          else "Output must match the task’s JSON schema. Do not include prose.")
             else:
                 sig=task.signature(candidate)
                 row.update(proposal_hash=sig,is_repeat=registry.repeat(sig))
@@ -125,14 +147,14 @@ def run_trial(task, arm, seed, config, prompts, generate, log, *, dry=False):
                     if row["certified_failure"]:
                         registry.reject(sig)
             row["trial_complete"]=bool(row["verifier_passed"]) or step==8
-        except Exception as exc:
-            row["disposition"]="infrastructure_error"
-            row["error_type"]=type(exc).__name__
+            row["history_entry"]={"candidate":candidate,"hash":row["proposal_hash"],
+                                  "disposition":row["disposition"],"feedback":feedback}
+        except Exception:
+            # Keep the durable response, if any, without counting an infrastructure error as a scored step.
             raise
-        finally:
-            row["wall_ms"]=(time.perf_counter()-t0)*1000
-            row["trial_elapsed_ms"]=(time.perf_counter()-start)*1000
-            log(row)
+        row["wall_ms"]=(time.perf_counter()-t0)*1000
+        row["trial_elapsed_ms"]=previous_ms+(time.perf_counter()-start)*1000
+        log(row)
         if row["trial_complete"]:
             return bool(row["verifier_passed"])
         history.append({"candidate":candidate,"hash":row["proposal_hash"],
@@ -168,6 +190,8 @@ def parse_args():
     p.add_argument("--image",default=os.getenv("PAPER2_V2_IMAGE"),help="immutable Docker image ID")
     p.add_argument("--arm",choices=ARMS,help="optional single arm with --run")
     p.add_argument("--output",type=Path,required=True)
+    p.add_argument("--resume",action="store_true")
+    p.add_argument("--reference-receipt",type=Path)
     return p.parse_args()
 
 def main():
@@ -187,58 +211,120 @@ def main():
        "polyglot":rank_tasks(polyglot.fixtures(a.snapshot,c["polyglot_revision"],c["polyglot_tracks"],a.image),c["selection_seed"]),
        "discrete_repair":rank_tasks(discrete_repair.fixtures(),c["selection_seed"]),
     }
-    for suite,g in groups.items():
-        if len(g)<c["studies"][suite]:
-            raise SystemExit(f"insufficient eligible fixtures for {suite}")
-    selected={s:g[:c["calibration" if a.calibrate else "studies"][s]] for s,g in groups.items()}
+    study_ids=c.get("study_task_ids")
+    if a.run:
+        if not study_ids or len(study_ids["polyglot"])!=81 or len(study_ids["discrete_repair"])!=60:
+            raise SystemExit("live Stage 2 requires the frozen 81/60 cohorts")
+        if c["seeds"]!=[101,202,303] or tuple(c["study_arms"])!=ARMS or a.arm:
+            raise SystemExit("live Stage 2 requires all frozen seeds and arms")
+        if a.image != c["stage2_verifier_image"] or not a.reference_receipt:
+            raise SystemExit("the original verifier image and a new preflight receipt are required")
+        for suite,g in groups.items():
+            index={t.task_id:t for t in g}
+            ids=study_ids[suite]
+            selected=[index[k] for k in ids]
+            if len(set(ids))!=len(ids) or [{"id":t.task_id,"sha256":t.fingerprint} for t in selected]!=c["study_fixture_fingerprints"][suite]:
+                raise SystemExit(f"frozen fixture mismatch: {suite}")
+            groups[suite]=selected
+    selected=groups if a.run else {s:g[:c["calibration"][s]] for s,g in groups.items()}
     prompts=load_prompts()
-    arms=("soft_continue",) if a.calibrate else (a.arm,) if a.arm else ARMS
-    seeds=c["seeds"][:1] if a.calibrate else c["seeds"]
-    a.output.mkdir(mode=0o700,parents=True,exist_ok=False)
-    if stat.S_IMODE(a.output.stat().st_mode)&0o077:
+    arms=list(ARMS if a.run else ("soft_continue",))
+    seeds=c["seeds"] if a.run else c["seeds"][:1]
+    if a.resume and not a.run:
+        raise SystemExit("--resume requires a live study")
+    a.output.mkdir(mode=0o700,parents=True,exist_ok=a.resume)
+    if a.output.is_symlink() or stat.S_IMODE(a.output.stat().st_mode)&0o077:
         raise RuntimeError("output is not private")
     def save(name,data):
         p=a.output/name
-        p.write_text(json.dumps(data,indent=2,sort_keys=True)+"\n")
-        p.chmod(0o600)
-    public_config={**c,"model":{k:v for k,v in c["model"].items() if k!="endpoint"}}
-    manifest={"protocol":public_config,"prompts_sha256":digest(prompts),"mode":"calibration" if a.calibrate else "study",
-              "dry_run":a.dry_run,"scripted_polyglot_verifier":a.dry_run and not a.image,
-              "image":a.image,"arms":arms,"seeds":seeds,
-              "selected":{s:[{"id":t.task_id,"sha256":t.fingerprint} for t in g] for s,g in selected.items()},
-              "planned_study_ids":{s:[t.task_id for t in g[:c["studies"][s]]] for s,g in groups.items()}}
-    save("manifest.json",manifest)
-    if a.image:
-        with ThreadPoolExecutor(max_workers=3) as workers:
-            list(workers.map(lambda t:t.certify(),selected["polyglot"]))
-    for task in selected["discrete_repair"]:
-        assert task.verify(task.reference())[0]
+        tmp=p.with_suffix(p.suffix+".tmp")
+        tmp.write_text(json.dumps(data,indent=2,sort_keys=True)+"\n")
+        tmp.chmod(0o600)
+        tmp.replace(p)
+    if a.run:
+        r=a.reference_receipt.read_bytes()
+        receipt=json.loads(r)
+        if receipt["image"]!=a.image:
+            raise RuntimeError("preflight image mismatch")
+        for suite,g in selected.items():
+            rows=receipt[suite]
+            expected=[{"id":t.task_id,"sha256":t.fingerprint} for t in g]
+            if [{k:row[k] for k in ("id","sha256")} for row in rows]!=expected:
+                raise RuntimeError("preflight task fingerprints do not match")
+            if suite=="polyglot":
+                for task,row in zip(g,rows):
+                    if not row["expected"]:
+                        raise RuntimeError("preflight found no grading checks")
+                    task.expected=tuple(row["expected"])
+        preflight_sha=hashlib.sha256(r).hexdigest()
+    else:
+        preflight_sha=None
+        if a.image:
+            with ThreadPoolExecutor(max_workers=3) as workers:
+                list(workers.map(lambda t:t.certify(),selected["polyglot"]))
+        for task in selected["discrete_repair"]:
+            assert task.verify(task.reference())[0]
+    manifest={
+        "protocol":{**c,"model":{k:v for k,v in c["model"].items() if k!="endpoint"}},
+        "prompts_sha256":digest(prompts), "mode":"study" if a.run else "calibration",
+        "dry_run":a.dry_run,"scripted_polyglot_verifier":a.dry_run and not a.image,
+        "image":a.image,"arms":arms,"seeds":seeds,"reference_receipt_sha256":preflight_sha,
+        "endpoint_fingerprint":digest(a.endpoint) if a.endpoint else None,
+        "implementation":{str(p.relative_to(ROOT)): hashlib.sha256(p.read_bytes()).hexdigest()
+                          for p in sorted((ROOT/"harness").rglob("*.py"))},
+        "selected":{s:[{"id":t.task_id,"sha256":t.fingerprint} for t in g] for s,g in selected.items()},
+        "planned_study_ids":study_ids or {s:[t.task_id for t in g[:c["studies"][s]]] for s,g in groups.items()},
+    }
     api=None if a.dry_run else API(a.endpoint,c)
-    results={}
-    with (a.output/"steps.jsonl").open("x") as logfile:
-        os.fchmod(logfile.fileno(),0o600)
-        def log(row):
-            logfile.write(stable_json(row)+"\n")
-            logfile.flush()
-        for suite,tasks in selected.items():
-            scores=[]
-            for task in tasks:
-                if suite=="polyglot" and a.dry_run and not a.image:
-                    task=OfflineFixture(task)
-                for seed in seeds:
-                    for arm in arms:
-                        scores.append(run_trial(task,arm,seed,c,prompts,scripted(task) if a.dry_run else (lambda m,s,i:api(m,s,i,task_id=task.task_id)),log,dry=a.dry_run))
-            n=len(scores)
-            solved=sum(scores)
-            band=None if a.dry_run else c["calibration"]["solve_min"]<=solved/n<=c["calibration"]["solve_max"]
-            results[suite]={"trials":n,"solves":None if a.dry_run else solved,"in_target_band":band}
-            if a.dry_run:
-                results[suite]["scripted_successes"]=solved
-            if a.dry_run:
-                print(f"{suite}: {n} scripted trials completed; no model baseline measured.",flush=True)
-            elif a.calibrate:
-                print(f"{suite}: soft_continue {solved}/{n} ({solved/n:.1%}); target band: {'in' if band else 'out'}",flush=True)
-    save("summary.json",{"dry_run":a.dry_run,"results":results})
+    with exclusive(a.output):
+        def execute(journal=None):
+            results={}
+            for suite,tasks in selected.items():
+                scores=[]
+                for task in tasks:
+                    if suite=="polyglot" and a.dry_run and not a.image:
+                        task=OfflineFixture(task)
+                    for seed in seeds:
+                        for arm in arms:
+                            key=(suite,task.task_id,arm,seed)
+                            old=journal.completed(key) if journal else None
+                            if old is not None:
+                                scores.append(old)
+                                continue
+                            def generate(messages,s,i):
+                                call=lambda: api(messages,s,i,task_id=task.task_id)
+                                return journal.request(key,i,messages,call) if journal else call()
+                            score=run_trial(task,arm,seed,c,prompts,scripted(task) if a.dry_run else generate,
+                                            (lambda row:journal.save(key,row)) if journal else log,
+                                            dry=a.dry_run,prior=(lambda step:journal.saved_row(key,step)) if journal else None)
+                            scores.append(score)
+                            if a.run:
+                                print(f"{suite} {len(scores)}/{len(tasks)*len(seeds)*len(arms)} complete",flush=True)
+                n=len(scores)
+                solved=sum(scores)
+                band=None if a.dry_run or not n else c["calibration"]["solve_min"]<=solved/n<=c["calibration"]["solve_max"]
+                results[suite]={"trials":n,"solves":None if a.dry_run else solved,"in_target_band":band}
+                if a.dry_run:
+                    results[suite]["scripted_successes"]=solved
+                    print(f"{suite}: {n} scripted trials completed; no model baseline measured.",flush=True)
+            save("summary.json",{"dry_run":a.dry_run,"results":results})
+        if a.run:
+            if a.resume and not (a.output/"journal.sqlite").is_file():
+                raise RuntimeError("resume directory has no journal")
+            journal=Journal(a.output,manifest)
+            try:
+                save("manifest.json",manifest)
+                execute(journal)
+            finally:
+                journal.close()
+        else:
+            save("manifest.json",manifest)
+            with (a.output/"steps.jsonl").open("x") as logfile:
+                def log(row):
+                    logfile.write(stable_json(row)+"\n")
+                    logfile.flush()
+                execute()
 
 if __name__=="__main__":
+    os.umask(0o077)
     main()

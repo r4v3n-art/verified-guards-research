@@ -1,0 +1,6 @@
+{task}
+
+Prior evaluated or blocked attempts, oldest first:
+{history}
+
+Propose your next candidate. Return one fenced code block containing the complete replacement file.

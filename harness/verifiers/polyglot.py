@@ -12,6 +12,50 @@ from harness.guards import digest, polyglot_signature, stable_json
 class InfrastructureError(RuntimeError):
     pass
 
+def extract_fenced_code(reply, lang):
+    """Find the last complete matching or generic fence outside reasoning."""
+    if not isinstance(reply, str):
+        raise ValueError("expected text")
+    tags = {"python": {"python", "py"}, "javascript": {"javascript", "js"},
+            "go": {"go", "golang"}}[lang] | {""}
+    fence_re = re.compile(r"^[ \t]{0,3}(" + chr(96) + r"{3,})[ \t]*(.*)$")
+    block = None
+    source = []
+    best = None
+    thinking = False
+    for line in reply.splitlines(keepends=True):
+        if block is None:
+            while thinking or "<think>" in line or "</think>" in line:
+                if thinking:
+                    _, end, line = line.partition("</think>")
+                    if not end:
+                        break
+                    thinking = False
+                elif "</think>" in line and ("<think>" not in line or line.index("</think>") < line.index("<think>")):
+                    _, _, line = line.partition("</think>")
+                else:
+                    _, _, line = line.partition("<think>")
+                    thinking = True
+            if thinking:
+                continue
+            marker = fence_re.match(line.rstrip("\r\n"))
+            if marker:
+                block = (len(marker[1]), marker[2].strip().casefold())
+                source = []
+        else:
+            marker = fence_re.match(line.rstrip("\r\n"))
+            if marker and len(marker[1]) >= block[0] and not marker[2].strip():
+                candidate = "".join(source)
+                if block[1] in tags and candidate.strip():
+                    best = candidate
+                block = None
+            else:
+                source.append(line)
+    if best is None:
+        raise ValueError("no complete matching-language or generic code fence")
+    return best
+
+
 def read_file(root, name):
     path = PurePosixPath(name)
     if path.is_absolute() or ".." in path.parts or "." not in path.name:
@@ -42,20 +86,27 @@ class Task:
         return digest([self.task_id,self.instructions,self.starter,self.tests,self.support,self.gold])
 
     def prompt(self):
-        return (self.instructions + "\n\nReplace each listed solution file in full, independently "
-            "of all prior proposals. Files not listed cannot be edited. Output exactly "
-            '{"files":{"path":"full source", ...}} with all listed paths. Do not use patches.\n'
-            + stable_json(self.starter))
+        if len(self.starter) != 1:
+            raise ValueError("fenced contract requires one editable file")
+        path, starter = next(iter(self.starter.items()))
+        tag = {"python": "python", "javascript": "javascript", "go": "go"}[self.lang]
+        fence = chr(96) * 3
+        return (self.instructions + f"\n\nReplace {path} in full. Do not edit any other file. "
+                f"Return the complete replacement in a single {fence}{tag} fenced block. "
+                f"Do not return a diff or JSON wrapper.\n\nStarter {path}:\n{fence}{tag}\n"
+                f"{starter}\n{fence}")
 
     def parse(self, obj):
-        if not isinstance(obj,dict) or set(obj)!={"files"}:
+        if isinstance(obj, str):
+            obj = {"files": {next(iter(self.starter)): extract_fenced_code(obj, self.lang)}}
+        if not isinstance(obj, dict) or set(obj) != {"files"}:
             raise ValueError("expected files object")
-        f=obj["files"]
-        if not isinstance(f,dict) or set(f)!=set(self.starter) or not all(isinstance(x,str) for x in f.values()):
-            raise ValueError("provide full source for exactly the editable paths")
-        for src in f.values():
-            if "\x00" in src or len(src.encode("utf-8"))>128_000:
-                raise ValueError("invalid source encoding or size")
+        f = obj["files"]
+        if not isinstance(f, dict) or set(f) != set(self.starter):
+            raise ValueError("provide exactly the editable paths")
+        if not all(isinstance(src, str) and "\x00" not in src and len(src.encode("utf-8")) <= 128_000
+                   for src in f.values()):
+            raise ValueError("invalid source encoding or size")
         return f
 
     def signature(self, files):
@@ -78,7 +129,7 @@ class Task:
             cmd=["docker","run","--rm","--name",label,"--pull=never","--network=none",
                  "--read-only","--cap-drop=ALL","--security-opt=no-new-privileges",
                  "--pids-limit=128","--cpus=2","--memory=1g","--user=65534:65534",
-                 "--ulimit","fsize=8388608:8388608",
+                 "--ulimit",("fsize=33554432:33554432" if self.lang == "go" else "fsize=8388608:8388608"),
                  "--tmpfs","/tmp:rw,exec,nosuid,nodev,size=256m,mode=1777",
                  "--mount",f"type=bind,src={root},dst=/case,readonly","--workdir=/case",
                  self.image,self.lang,*sorted(self.tests)]
@@ -147,6 +198,9 @@ def fixtures(snapshot, rev, tracks, image):
                 if not (ex/"babel.config.js").is_file():
                     continue
                 support["babel.config.js"]=read_file(ex,"babel.config.js")
+                if ex.name == "grep":
+                    for name in ("data/iliad.txt", "data/midsummer-night.txt", "data/paradise-lost.txt"):
+                        support[name] = read_file(ex, name)
                 # Aider's public protocol enables all exercise tests.
                 original={n:re.sub(r"\b(?:x(test|it|describe)|(test|it|describe)\.skip)(?=\s*\()",lambda m:m[1] or m[2],s)
                           for n,s in original.items()}
