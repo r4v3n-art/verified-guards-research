@@ -1,0 +1,80 @@
+{
+  "arms": [
+    "soft_continue",
+    "guarded_continue",
+    "soft_reanchor",
+    "guarded_reanchor"
+  ],
+  "driver_sha256": "4d93007387dc3ed29fa8668f3e0bd581ae72430701b11ace211e090abf9637ab",
+  "max_model_calls": 8,
+  "max_tokens": 4096,
+  "model": {
+    "endpoint": null,
+    "name": "default_model",
+    "snapshot_revision": "27cdb77d9381d508abfe5d4e06bcb95471e312ac",
+    "temperature": 0.7,
+    "thinking": true,
+    "timeout_s": 900
+  },
+  "planned_trials": 48,
+  "prompts_sha256": "0e8718accbc26fcb1b6f758dc5c0e63533576e39601abea235604cbfe8643779",
+  "purpose": "Separate small controlled diagnostic; not Stage 2 evidence",
+  "seeds": [
+    101
+  ],
+  "selected": {
+    "discrete_repair": [
+      {
+        "id": "discrete-39",
+        "sha256": "f5006eaa4f37dbf6585c72b3580538cc990fcff782a499d4a86244d5a78f482b"
+      },
+      {
+        "id": "discrete-08",
+        "sha256": "5a585afb26d59031038086aeb5f12a6d41af1e7133740357fa7f0adac4a9afef"
+      },
+      {
+        "id": "discrete-01",
+        "sha256": "c17edb2134ce233066528e85b04c61482f13ce37f12f474f36cf6d1e9eae7445"
+      },
+      {
+        "id": "discrete-29",
+        "sha256": "3b4113deb04fd9501b8040c4f9d44cd54075ccb39563222af01ce6c08c18006c"
+      },
+      {
+        "id": "discrete-24",
+        "sha256": "2cf1c119329d15adbb09521bf90d0bbd99b257ed613f5e94bb184f1225fe39ed"
+      },
+      {
+        "id": "discrete-56",
+        "sha256": "72cc77fff49ee9c88ce83229f18dc162e3bf47c419c5a57103386a3e7a997add"
+      },
+      {
+        "id": "discrete-37",
+        "sha256": "1e4587972957c9a2f09710d8fc7fb36f101aa791a76874116d38fc7417867eea"
+      },
+      {
+        "id": "discrete-35",
+        "sha256": "59bdf679d60d1cff017d2d924a6ceb02d3559e0ffb4c44008665185f5d2b0e36"
+      },
+      {
+        "id": "discrete-46",
+        "sha256": "7b5465907c62b8c2d88c54e4dea2fd6d05c188cd8368e0eda75d431c910ba93f"
+      },
+      {
+        "id": "discrete-44",
+        "sha256": "ab3f1054329f4f3a7c2e28cf3c4ebbfa66f386ca120573e5746ac5ecd1dde8de"
+      },
+      {
+        "id": "discrete-02",
+        "sha256": "e1320ed2755e42767aa81a299b3244fef2d87848e1b1302fea678413d0ef1b03"
+      },
+      {
+        "id": "discrete-17",
+        "sha256": "16076a2cf76dccbcea21c5b4541d0287c6490a903101b1e68e3456b37bf0b6d0"
+      }
+    ]
+  },
+  "selection_rule": "Take the first 12 in the frozen Discrete Repair order after excluding all 30 calibration-exposed tasks; audit both interrupted study journals for no prior calls to these tasks.",
+  "source_config_sha256": "381f99b3c758e10decdc6aa0cf9765b09d1992428b282229d9e9fd4743034953",
+  "timeout_change": "900s transport timeout, no retries or sampling changes"
+}

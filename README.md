@@ -1,3 +1,11 @@
+> **Status: Archived (December 2026)**
+>
+> Across the v1 studies, blocking known failed proposals did not reliably improve solve rates: repeat ≠ intercept ≠ improve.
+>
+> In the v2 Discrete Repair diagnostic (48 trials, 340 calls with thinking enabled), token-cap truncation and invalid structured outputs dominated: 20/340 calls produced valid proposals and none repeated a known failure. The supported guard claim is scoped duplicate-verifier memoization, not improved search or solve rates.
+>
+> Preserved for reproducibility and auditability. No further runs are planned. [v2 archive and diagnostic artifacts](https://github.com/r4v3n-art/verified-guards-research/tree/archive-v2/evidence/v2/discrete-pilot-48).
+
 # Verified Guards and Repeated Failures in Agentic Search
 
 Christopher J. Bordeleau · Independent Researcher · November 2026

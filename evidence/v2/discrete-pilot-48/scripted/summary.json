@@ -1,0 +1,10 @@
+{
+  "dry_run": true,
+  "solves_by_arm": {
+    "soft_continue": 12,
+    "guarded_continue": 12,
+    "soft_reanchor": 12,
+    "guarded_reanchor": 12
+  },
+  "trials": 48
+}

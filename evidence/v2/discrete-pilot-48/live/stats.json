@@ -1,0 +1,195 @@
+{
+  "arms": [
+    {
+      "arm": "guarded_continue",
+      "guard_blocks": 0,
+      "guard_interception_rate": null,
+      "model_calls": 81,
+      "n": 12,
+      "repeat_rate": 0.0,
+      "repeats": 0,
+      "seed": 101,
+      "solves": 5,
+      "suite": "discrete_repair",
+      "total_tokens": 259070,
+      "usage_rows": 81,
+      "valid_proposals": 8,
+      "verifier_calls": 8,
+      "verifier_calls_saved": 0,
+      "wall_ms": 9986075.62541901,
+      "wilson95": [
+        0.19326031365875665,
+        0.6804886874504503
+      ]
+    },
+    {
+      "arm": "guarded_reanchor",
+      "guard_blocks": 0,
+      "guard_interception_rate": null,
+      "model_calls": 89,
+      "n": 12,
+      "repeat_rate": 0.0,
+      "repeats": 0,
+      "seed": 101,
+      "solves": 1,
+      "suite": "discrete_repair",
+      "total_tokens": 350169,
+      "usage_rows": 89,
+      "valid_proposals": 2,
+      "verifier_calls": 2,
+      "verifier_calls_saved": 0,
+      "wall_ms": 11303739.72733,
+      "wilson95": [
+        0.014865094404917095,
+        0.35387991114111694
+      ]
+    },
+    {
+      "arm": "soft_continue",
+      "guard_blocks": 0,
+      "guard_interception_rate": null,
+      "model_calls": 81,
+      "n": 12,
+      "repeat_rate": 0.0,
+      "repeats": 0,
+      "seed": 101,
+      "solves": 5,
+      "suite": "discrete_repair",
+      "total_tokens": 259070,
+      "usage_rows": 81,
+      "valid_proposals": 8,
+      "verifier_calls": 8,
+      "verifier_calls_saved": 0,
+      "wall_ms": 9279615.503127003,
+      "wilson95": [
+        0.19326031365875665,
+        0.6804886874504503
+      ]
+    },
+    {
+      "arm": "soft_reanchor",
+      "guard_blocks": 0,
+      "guard_interception_rate": null,
+      "model_calls": 89,
+      "n": 12,
+      "repeat_rate": 0.0,
+      "repeats": 0,
+      "seed": 101,
+      "solves": 1,
+      "suite": "discrete_repair",
+      "total_tokens": 350169,
+      "usage_rows": 89,
+      "valid_proposals": 2,
+      "verifier_calls": 2,
+      "verifier_calls_saved": 0,
+      "wall_ms": 13480574.004792003,
+      "wilson95": [
+        0.014865094404917095,
+        0.35387991114111694
+      ]
+    }
+  ],
+  "comparisons": [
+    {
+      "a": "soft_continue",
+      "a_only": 0,
+      "b": "guarded_continue",
+      "b_only": 0,
+      "both": 5,
+      "delta_b_minus_a": 0.0,
+      "mcnemar_exact": 1.0,
+      "n": 12,
+      "neither": 7,
+      "only_in_a": 0,
+      "only_in_b": 0,
+      "seed": 101,
+      "suite": "discrete_repair"
+    },
+    {
+      "a": "soft_reanchor",
+      "a_only": 0,
+      "b": "guarded_reanchor",
+      "b_only": 0,
+      "both": 1,
+      "delta_b_minus_a": 0.0,
+      "mcnemar_exact": 1.0,
+      "n": 12,
+      "neither": 11,
+      "only_in_a": 0,
+      "only_in_b": 0,
+      "seed": 101,
+      "suite": "discrete_repair"
+    },
+    {
+      "a": "soft_continue",
+      "a_only": 4,
+      "b": "soft_reanchor",
+      "b_only": 0,
+      "both": 1,
+      "delta_b_minus_a": -0.3333333333333333,
+      "mcnemar_exact": 0.125,
+      "n": 12,
+      "neither": 7,
+      "only_in_a": 0,
+      "only_in_b": 0,
+      "seed": 101,
+      "suite": "discrete_repair"
+    },
+    {
+      "a": "guarded_continue",
+      "a_only": 4,
+      "b": "guarded_reanchor",
+      "b_only": 0,
+      "both": 1,
+      "delta_b_minus_a": -0.3333333333333333,
+      "mcnemar_exact": 0.125,
+      "n": 12,
+      "neither": 7,
+      "only_in_a": 0,
+      "only_in_b": 0,
+      "seed": 101,
+      "suite": "discrete_repair"
+    }
+  ],
+  "cross_collision": [
+    {
+      "a": "soft_continue",
+      "b": "guarded_continue",
+      "g": 0.7666666666666666,
+      "matched_tasks": 5,
+      "seed_a": 101,
+      "seed_b": 101,
+      "suite": "discrete_repair"
+    },
+    {
+      "a": "soft_reanchor",
+      "b": "guarded_reanchor",
+      "g": 1.0,
+      "matched_tasks": 2,
+      "seed_a": 101,
+      "seed_b": 101,
+      "suite": "discrete_repair"
+    },
+    {
+      "a": "soft_continue",
+      "b": "soft_reanchor",
+      "g": 0.6666666666666666,
+      "matched_tasks": 2,
+      "seed_a": 101,
+      "seed_b": 101,
+      "suite": "discrete_repair"
+    },
+    {
+      "a": "guarded_continue",
+      "b": "guarded_reanchor",
+      "g": 0.6666666666666666,
+      "matched_tasks": 2,
+      "seed_a": 101,
+      "seed_b": 101,
+      "suite": "discrete_repair"
+    }
+  ],
+  "dry_run": false,
+  "seed_discordance": [],
+  "unscored": []
+}
